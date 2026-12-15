@@ -1,0 +1,55 @@
+# (id, who, Telugu, English, pause_before) | ("hold", id, seconds)
+# who: a Ammamma, c Chunnu, m Munnu, l Simha Raju (lion), e Chinchu (mouse, boy)
+S = [
+ ("hold", "hook", 1.6),
+ ("l1", "m", "అమ్మమ్మా, ఒక చిన్న ఎలుక పెద్ద సింహానికి సాయం చేయగలదా?", "Ammamma, can a tiny mouse ever help a big lion?", 0.0),
+ ("l2", "c", "అదెలా కుదురుతుంది? కథ చెప్పు అమ్మమ్మా!", "How could that happen? Tell us the story, Ammamma!", 0.3),
+ ("l3", "a", "సరే, ఈ రోజు సింహం, చిట్టి ఎలుక కథ చెప్తా.", "Okay, today I'll tell you the story of the lion and the little mouse.", 0.4),
+ ("hold", "title", 3.8),
+ ("l4", "a", "అనగనగా ఒక పెద్ద అడవి. ఆ అడవికి రాజు సింహరాజు.", "Once upon a time there was a big forest. Its king was Simha Raju, the lion.", 0.3),
+ ("l5", "a", "ఒక మధ్యాహ్నం, సింహరాజు మర్రిచెట్టు నీడలో హాయిగా నిద్రపోతున్నాడు.", "One afternoon, Simha Raju was fast asleep in the cool shade of a banyan tree.", 0.4),
+ ("hold", "snore", 1.6),
+ ("l6", "a", "అదే చెట్టు కింద చించు అనే చిట్టి ఎలుక ఆడుకుంటోంది.", "Under the same tree, a tiny mouse named Chinchu was playing.", 0.3),
+ ("l7", "e", "హిహి! ఇది కొండ అనుకున్నా! పైకి ఎక్కేస్తా!", "Hee hee! I thought this was a hill! I'll climb right up!", 0.3),
+ ("l8", "a", "చించు సింహం వీపు మీద పరుగులు తీసింది. జూలు మీద జారింది!", "Chinchu ran all over the lion's back, and slid down his mane!", 0.3),
+ ("hold", "wake", 1.4),
+ ("l9", "l", "గర్ర్ర్! నా నిద్ర పాడుచేసింది ఎవరు?", "Grrr! Who dared to spoil my sleep?", 0.2),
+ ("l10", "a", "సింహరాజు తన పెద్ద పంజాతో చించుని పట్టుకున్నాడు.", "Simha Raju caught Chinchu under his big paw.", 0.3),
+ ("l11", "l", "చిట్టి ఎలుకా, నిన్ను ఇప్పుడే తినేస్తా!", "Little mouse, I'm going to gobble you up right now!", 0.3),
+ ("l12", "e", "క్షమించండి మహారాజా! నన్ను వదిలేయండి. ఏదో ఒక రోజు మీకు సాయం చేస్తా!", "Please forgive me, Your Majesty! Let me go. One day I'll help you!", 0.3),
+ ("l13", "l", "హహ్హహ్హా! నువ్వా? నాకు సాయమా? సరే సరే, వెళ్ళు!", "Ha ha ha! You? Help me? Okay, okay, off you go!", 0.3),
+ ("l14", "a", "సింహరాజు నవ్వుతూ చించుని వదిలేశాడు. చించు సంతోషంగా పరుగెత్తింది.", "Laughing, Simha Raju let Chinchu go. Chinchu ran away happily.", 0.3),
+ ("l15", "a", "కొన్ని రోజుల తర్వాత, సింహరాజు అడవిలో నడుస్తుండగా...", "A few days later, as Simha Raju was walking through the forest...", 0.5),
+ ("hold", "fall", 1.8),
+ ("l16", "a", "వేటగాళ్ళు కట్టిన పెద్ద తాళ్ళ వల అతని మీద పడింది!", "A big rope net, set by hunters, fell right on top of him!", 0.2),
+ ("l17", "l", "అయ్యో! ఈ వల గట్టిగా ఉంది! బయటికి రాలేను! కాపాడండి!", "Oh no! This net is so strong! I can't get out! Help!", 0.3),
+ ("l18", "c", "అయ్యో! ఇప్పుడు సింహాన్ని ఎవరు కాపాడతారు?", "Oh no! Who will save the lion now?", 0.4),
+ ("l19", "m", "మీరైతే ఏం చేస్తారు? ఆలోచించండి!", "What would you do? Think about it!", 0.3),
+ ("hold", "think", 3.2),
+ ("l20", "a", "సింహం గర్జన చించు చెవిలో పడింది. చించు వెంటనే పరుగెత్తుకొచ్చింది.", "Chinchu heard the lion's roar, and came running at once.", 0.2),
+ ("l21", "e", "భయపడకండి మహారాజా! నేను వచ్చేశా!", "Don't be scared, Your Majesty! I'm here!", 0.2),
+ ("l22", "a", "చించు తన పదునైన పళ్ళతో తాళ్ళు కొరకడం మొదలుపెట్టింది. మనం కూడా లెక్కపెడదాం!", "Chinchu started biting the ropes with his sharp little teeth. Let's count with him!", 0.3),
+ ("c1", "c", "కర కర, ఒకటి!", "One!", 0.5),
+ ("c2", "m", "కర కర, రెండు!", "Two!", 0.6),
+ ("c3", "c", "కర కర, మూడు!", "Three!", 0.6),
+ ("c4", "m", "కర కర, నాలుగు!", "Four!", 0.6),
+ ("c5", "c", "కర కర, ఐదు!", "Five!", 0.6),
+ ("l23", "a", "తాళ్ళు తెగిపోయాయి! వల విడిపోయింది! సింహరాజు బయటికి దూకాడు!", "The ropes snapped! The net fell apart! Simha Raju jumped out!", 0.4),
+ ("hold", "free", 1.6),
+ ("l24", "l", "చించూ, నిన్ను చూసి నవ్వాను. క్షమించు. ఈ రోజు నుంచి నువ్వే నా ప్రాణ స్నేహితుడివి!", "Chinchu, I laughed at you. I'm sorry. From today, you are my best friend!", 0.3),
+ ("l25", "e", "చెప్పాను కదా మహారాజా! చిన్నవాళ్ళు కూడా సాయం చేయగలరు!", "I told you, Your Majesty! Little ones can help too!", 0.3),
+ ("hold", "party", 2.0),
+ ("l26", "c", "హహ్హా! చిన్న ఎలుక పెద్ద సింహాన్ని కాపాడింది!", "Haha! The little mouse saved the big lion!", 0.3),
+ ("l27", "m", "అమ్మమ్మా, ఈ కథలో నీతి ఏంటి?", "Ammamma, what's the lesson of this story?", 0.4),
+ ("l28", "a", "ఎవరినీ చిన్నవాళ్ళని చిన్నచూపు చూడకూడదు. మనం మంచి చేస్తే, మనకీ మంచే జరుగుతుంది.", "Never look down on anyone for being small. When we are kind, kindness comes back to us.", 0.4),
+ ("l29", "a", "ఇక కళ్ళు మూసుకోండి. గుడ్ నైట్!", "Now close your eyes. Good night!", 0.4),
+ ("l30", "c", "గుడ్ నైట్ అమ్మమ్మా!", "Good night, Ammamma!", 0.3),
+ ("l31", "m", "మళ్ళీ కథ వినడానికి సబ్‌స్క్రైబ్ చేయండి!", "Subscribe to hear the next story!", 0.4),
+ ("hold", "end", 3.0),
+]
+if __name__ == '__main__':
+    import json; json.dump(S, open('voice/script.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    md = ['# సింహం, చిట్టి ఎలుక (The Lion and the Mouse) — script', '', '| id | who | Telugu | English |', '|---|---|---|---|']
+    md += [f'| {s[0]} | {s[1]} | {s[2]} | {s[3]} |' for s in S if s[0] != 'hold']
+    open(r'C:/Claude/Drive/Chunnu Munnu Channel/12-Stories/04-simham-eluka/script.md', 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+    print(len([s for s in S if s[0] != 'hold']), 'lines')
