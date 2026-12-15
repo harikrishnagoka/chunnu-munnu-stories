@@ -50,4 +50,5 @@ jobs:
           mkdir -p $GITHUB_WORKSPACE/dist && cp *.mp4 metadata.md $GITHUB_WORKSPACE/dist/
           for f in *.mp4; do ffprobe -v error -show_entries stream=width,height:format=duration -of csv=p=0 $f; done
       - env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "${{ inputs.film }}-${{ github.run_number }}" dist/* --title "${{ inputs.film }} #${{ github.run_number }}" --notes "Rendered by run ${{ github.run_id }}"
+        run: |
+          gh release create "${{ inputs.film }}-${{ github.run_number }}" dist/* --title "${{ inputs.film }} run ${{ github.run_number }}" --notes "Rendered by run ${{ github.run_id }}"
