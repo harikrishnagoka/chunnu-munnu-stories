@@ -1,0 +1,53 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      film: {description: "Film folder under films/", default: "story02_2d", required: true}
+      parts: {description: "Slices per orientation", default: "8"}
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {list: "${{ steps.p.outputs.list }}"}
+    steps:
+      - id: p
+        run: echo "list=$(python3 -c "import json;print(json.dumps(list(range(int('${{ inputs.parts }}')))))")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {o: [L, P], part: "${{ fromJSON(needs.plan.outputs.list) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0 > /dev/null
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow numpy
+      - working-directory: films/${{ inputs.film }}
+        run: python film.py ${{ matrix.o }} part ${{ matrix.part }} ${{ inputs.parts }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.o }}-${{ matrix.part }}", path: "films/${{ inputs.film }}/parts${{ matrix.o }}/*.mp4", compression-level: 0, retention-days: 3}
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0 > /dev/null
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow numpy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-L-*", merge-multiple: true, path: "films/${{ inputs.film }}/partsL"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-P-*", merge-multiple: true, path: "films/${{ inputs.film }}/partsP"}
+      - working-directory: films/${{ inputs.film }}
+        run: |
+          python film.py L audio
+          python film.py L assemble ${{ inputs.parts }}
+          python film.py P assemble ${{ inputs.parts }}
+          mkdir -p $GITHUB_WORKSPACE/dist && cp *.mp4 metadata.md $GITHUB_WORKSPACE/dist/
+          for f in *.mp4; do ffprobe -v error -show_entries stream=width,height:format=duration -of csv=p=0 $f; done
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "${{ inputs.film }}-${{ github.run_number }}" dist/* --title "${{ inputs.film }} #${{ github.run_number }}" --notes "Rendered by run ${{ github.run_id }}"
