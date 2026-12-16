@@ -81,7 +81,7 @@ def scene(tt):
     A, FX = [], []; lid, who = speaker(tt); cam = (W / 2, H / 2, 1.0)
     if .12 <= tt < SPLASH:                                    # the axe flies into the river
         u = (tt - .12) / (SPLASH - .12); FX.append(('flyaxe', u))
-    elif tt < SPLASH + 1.2: FX.append(('splash', tt - SPLASH))
+    elif SPLASH <= tt < SPLASH + 1.2: FX.append(('splash', tt - SPLASH))
     if tt < s_('l1') + 3.6: FX.append(('hook', tt))
     if tt < s_('l2'):
         A.append(('r_chop' if tt < .12 else 'r_no', 300, 1840, 600 if tt < .12 else 560, 'r', 0))
