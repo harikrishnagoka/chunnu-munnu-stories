@@ -43,9 +43,9 @@ n: చెప్పులు నవ్వాయి. ఆ తర్వాత పర
 at x -3.6 .3 > ; h .2 .6 <f ; u .9 .5 <f ; w 2.6 -.6 <f idle happy
 pr s1 shoes 0,0,0 on=x:feet s=1.25 glow=.25
 x: ఇటు కాదు! అటు! అయ్యో, బురద గుంట! {s cam=w | x run -.2,.4 ~1.1 ; h jump .7 @.8 ; u jump .7 @.9 ; x emo shock ; x run 1.6,.6 @1.2 ~.7 ; fx rainmud @1.7 ~2 ; x pose fall @1.9 ; fx shake .8 @1.9}
-x: ఆవు మీద నుంచి దూకకండి! అమ్మో! {s cam=w/c:x | x pose fly ; x fly 2.6,1.9,-.4 @.2 ~.6 ; x fly 3.9,0,-.2 @.9 ~.6 ; w emo shock}
+x: ఆవు మీద నుంచి దూకకండి! అమ్మో! {s cam=w/c:x | x pose cheer ; x fly 2.6,1.9,-.4 @.2 ~.6 ; x fly 3.9,0,-.2 @.9 ~.6 ; w emo shock}
 # sky mood=grand
-at x -2.6 .2 > fly scared .6
+at x -2.6 .2 >f cheer scared .6
 pr s1 shoes 0,0,0 on=x:feet s=1.25 glow=.4
 x: కాళ్ళు నొప్పి! గాలిలో కూడా ఆగవా? బాబోయ్! {s cam=m:x | x cry 1 ; x fly 2.4,1.0,.2,0 ~3}
 # palace mood=grand

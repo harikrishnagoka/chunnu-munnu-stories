@@ -1,24 +1,24 @@
 @ chettu | మాట్లాడే మామిడి చెట్టు | The Talking Mango Tree | చెట్టు మాట్లాడింది! | చెట్టుని కాపాడితే, చెట్టు మనల్ని కాపాడుతుంది!
 cast e devi, c chunnu, m munnu, k chinni, x thief, v trader, b parrot, h thatha, g goat, s sparrow
 voices e tree
-thumb set=forest tod=day text="చెట్టు మాట్లాడింది!" px=175 y=.88 t=1 view=0,1.55,5.6>0,1.35,0 || at c -1.5 .5 >f shock shock ; m 1.5 .5 <f shock shock || pr t magictree 0,0,-.3 s=1.1 ; f treeface 0,.12,-.12 s=1.25
+thumb set=forest tod=day text="చెట్టు మాట్లాడింది!" px=175 y=.88 t=1 view=0,1.45,5.0>0,1.15,0 || at c -1.25 .5 >f shock shock ; m 1.25 .5 <f shock shock || pr t magictree 0,0,-.4 s=.68 ; f treeface 0,.72,-.08 s=1.05
 # forest mood=magic
 at c -1.35 .5 >f idle happy ; m 1.35 .5 <f idle happy ; e 0 -3 f idle happy -6
-pr t magictree 0,0,-.4 s=1.1 big=2.6 ; f treeface 0,.12,-.2 s=1.25 hide
-e: ఎవరక్కడ? నా కొమ్మ ఎందుకు లాగుతున్నారు? {s off cam=w/p:f,2.6 hold=.3 | e hide ; f show @.2 ; fx leaves ; c pose shock @.4 ; c emo shock @.4 ; m pose shock @.4 ; m emo shock @.4 ; fx bang c @.4}
+pr t magictree 0,0,-.6 s=.8 big=2.7 ; f treeface 0,.82,-.24 s=1.05 hide
+e: ఎవరక్కడ? నా కొమ్మ ఎందుకు లాగుతున్నారు? {s off cam=w/p:f,1.6 hold=.3 | e hide ; f show @.2 ; fx leaves ; c pose shock @.4 ; c emo shock @.4 ; m pose shock @.4 ; m emo shock @.4 ; fx bang c @.4}
 title {cam=w}
 # forest
 at c -1.3 .5 >f idle shock ; m 1.3 .5 <f scared scared ; e 0 -3 f idle happy -6 ; b .9 -.5 <f idle happy 2.3
-pr t magictree 0,0,-.4 s=1.1 big=2.6 ; f treeface 0,.12,-.2 s=1.25
+pr t magictree 0,0,-.6 s=.8 big=2.7 ; f treeface 0,.82,-.24 s=1.05
 m: అన్నా! చెట్టుకి కళ్ళు ఉన్నాయి! నోరు కూడా ఉంది! {s cam=c:m | e hide}
-e: భయపడకండి పిల్లలూ! నాకు రెండు వందల ఏళ్ళు. {s off cam=p:f,2.4 | e hide}
+e: భయపడకండి పిల్లలూ! నాకు రెండు వందల ఏళ్ళు. {s off cam=p:f,1.4 | e hide}
 c: చెట్టు తాతా! మాకు ఒక్క మామిడి పండు ఇస్తారా? ప్లీజ్! {s cam=m:c | c pose pray ; c emo happy}
-e: అడిగి తీసుకుంటే తీపి! లాక్కుంటే చేదు! అదే నా మాయ! {s off cam=p:f,2.4/w | e hide}
+e: అడిగి తీసుకుంటే తీపి! లాక్కుంటే చేదు! అదే నా మాయ! {s off cam=p:f,1.4/w | e hide}
 n: గలగలమని, బంగారం లాంటి మామిడి పండ్లు రాలాయి! {s cam=w | fx rainmango ; c pose cheer ; m pose cheer ; c emo laugh ; m emo laugh}
 m: అబ్బ! తేనె లాగా ఉంది! థాంక్స్ చెట్టు తాతా! {cam=m:m | m pose hold ; m emo laugh ; fx hearts m}
 # forest mood=happy
 at c -.9 .5 f floor happy ; m -.1 .6 f floor laugh ; k .8 .5 f floor laugh ; g 1.9 .2 <f idle happy ; b .9 -.5 <f idle happy 2.3 ; e 0 -3 f idle happy -6
-pr t magictree 0,0,-.4 s=1.1 big=2.6 ; f treeface 0,.12,-.2 s=1.25
+pr t magictree 0,0,-.6 s=.8 big=2.7 ; f treeface 0,.82,-.24 s=1.05
 n: ఎండలో నీడ, ఆకలికి పండు, పిట్టలకి ఇల్లు. అందరికీ ఆ చెట్టే తోడు! {cam=W/w | e hide}
 # village tod=evening mood=sneak
 at v -.7 .2 >f akimbo sly ; x .8 .1 <f idle neutral
@@ -28,21 +28,21 @@ x: కానీ అయ్యా, అది ఊరందరి చెట్టు
 v: డబ్బు ఇస్తున్నది నేను! రేపు పొద్దున్నే నరికెయ్! {cam=c:v | v pose point ; v emo angry}
 # forest mood=sneak
 at x -1.0 .4 >f carry neutral ; v -2.1 .3 >f akimbo sly ; e 0 -3 f idle happy -6 ; b .9 -.5 <f idle scared 2.3
-pr t magictree 0,0,-.4 s=1.1 big=2.6 ; f treeface 0,.12,-.2 s=1.25 ; a axe -.8,.8,.5 on=x s=1.3
+pr t magictree 0,0,-.6 s=.8 big=2.7 ; f treeface 0,.82,-.24 s=1.05 ; a axe -.8,.8,.5 on=x s=1.3
 v: ముందు ఒక పండు తింటా. లాక్కో వాటిని! {s cam=m:v | e hide ; v pose point}
 v: ఛీ ఛీ! థూ! కాకరకాయ కంటే చేదు! {s cam=c:v | e hide ; v emo sad ; v pose shock ; v cry 1 ; fx shake .6}
 v: నరుకు! ఇప్పుడే నరుకు దీన్ని! {s cam=w | v emo angry ; v pose angry ; v cry 0 ; x pose work @40% ; fx shake .8 @70% ; fx leaves @70%}
-e: అమ్మా! నొప్పి! నన్ను కొట్టకండి! {s off cam=p:f,2.2 | fx leaves ; fx shake .5}
+e: అమ్మా! నొప్పి! నన్ను కొట్టకండి! {s off cam=p:f,1.3 | fx leaves ; fx shake .5}
 # forest mood=sad
 at c -2.6 .6 >f idle shock ; m -3 .5 >f ; k 2.8 .5 <f ; x -1.0 .3 >f work neutral ; v -1.9 -.1 >f akimbo angry ; e 0 -3 f idle happy -6
-pr t magictree 0,0,-.4 s=1.1 big=2.6 ; f treeface 0,.12,-.2 s=1.25 ; a axe -.8,.8,.4 on=x s=1.3
+pr t magictree 0,0,-.6 s=.8 big=2.7 ; f treeface 0,.82,-.24 s=1.05 ; a axe -.8,.8,.4 on=x s=1.3
 c: ఆపండి! ఈ చెట్టుని ముట్టుకోవద్దు! {s cam=w | c run -.35,.55 ~.8 ; m run .3,.65 @.2 ~1 ; k run .9,.5 @.2 ~.9 ; x pose shock @.8 ; x emo shock @.8 ; c pose angry @.9}
 m: చెట్టుని నరకాలంటే, ముందు మమ్మల్ని దాటాలి! {s cam=c:m/w | m face f ; m emo angry ; m pose akimbo ; k pose akimbo ; k emo angry ; c emo angry}
 x: ఈ పిల్లల ముందు, నా గొడ్డలి సిగ్గుపడుతోంది అయ్యా! {cam=m:x | x emo sad ; a hide ; x pose lookdown}
 v: ఎవరూ వద్దు! నేనే నరుకుతా! {s cam=m:v | v emo angry ; v pose angry ; v walk -.95,.1 @.5 ~.7}
 # forest mood=happy
-at v -.2 .5 f shock shock ; c 1.6 .5 <f idle shock ; m 2.2 .4 <f idle shock ; x -2.0 .2 >f idle shock ; e 0 -3 f idle happy -6
-pr t magictree 0,0,-.4 s=1.1 big=2.6 ; f treeface 0,.12,-.2 s=1.25
+at v -.75 .65 f shock shock ; c 1.6 .5 <f idle shock ; m 2.2 .4 <f idle shock ; x -2.0 .2 >f idle shock ; e 0 -3 f idle happy -6
+pr t magictree 0,0,-.6 s=.8 big=2.7 ; f treeface 0,.82,-.24 s=1.05
 n: చెట్టుకి కోపం వచ్చింది! పుల్లయ్య మీద, బురద వర్షం కురిపించింది! {s cam=w hold=.6 | e hide ; fx rainmud @.4 ~4.6 ; fx shake .7 @.4 ; v pose scared @1 ; v emo scared @1 ; c pose laugh @2 ; c emo laugh @2 ; m pose laugh @2.2 ; m emo laugh @2.2}
 v: అయ్యయ్యో! నా కొత్త తలపాగా! కాపాడండి! {s cam=c:v/m:v | fx rainmud ; v cry 1 ; v run -3.8,.6 @1.4 ~1.3}
 # village tod=rain mood=sad
@@ -51,12 +51,12 @@ n: వారం తర్వాత పెద్ద గాలివాన. ఊళ
 h: ఆ పెద్ద చెట్టు కిందకి పదండి! అదే మనల్ని కాపాడుతుంది! {cam=m:h | h pose point}
 # forest tod=rain mood=night
 at h -1.2 .3 f floor happy ; k .5 .5 f floor happy ; c -.4 .6 f floor happy ; m 1.2 .4 f floor happy ; v 2.4 .1 <f scared sad ; e 0 -3 f idle happy -6
-pr t magictree 0,0,-.4 s=1.25 big=2.8 ; f treeface 0,.12,-.2 s=1.3
+pr t magictree 0,0,-.6 s=.9 big=3 ; f treeface 0,.95,-.2 s=1.15
 v: చెట్టు తాతా... నాకు కూడా చోటిస్తావా? {cam=m:v | e hide ; v pose pray ; v cry 1}
-e: నీడకి శత్రువులు ఉండరు నాయనా! రా, కూర్చో! {off cam=p:f,2.4/w | e hide ; v walk 1.9,.3 @50% ~.6 ; v emo happy @60%}
+e: నీడకి శత్రువులు ఉండరు నాయనా! రా, కూర్చో! {off cam=p:f,1.4/w | e hide ; v walk 1.9,.3 @50% ~.6 ; v emo happy @60%}
 # forest mood=happy
 at v .95 .5 <f work happy ; c -.9 .5 >f work happy ; m 0 .7 f idle laugh ; e 0 -3 f idle happy -6 ; k 1.9 .4 <f cheer laugh
-pr t magictree -1.9,0,-1.0 s=1 ; f treeface -1.9,.1,-.82 s=1.15 ; p1 plant .45,0,.8 s=.9 ; p2 plant -.45,0,.8 s=.8 ; p3 plant 1.5,0,.9 s=.8
+pr t magictree -1.9,0,-1.0 s=.75 ; f treeface -1.9,.8,-.66 s=1 ; p1 plant .45,0,.8 s=.9 ; p2 plant -.45,0,.8 s=.8 ; p3 plant 1.5,0,.9 s=.8
 n: మరుసటి రోజు నుంచి, పుల్లయ్యే ఊరంతా మొక్కలు నాటాడు! {cam=w | e hide ; fx petals}
 c: మీరు ఈ సంవత్సరం, ఒక్క మొక్క నాటుతారా? {cam=m:c | c face f ; c pose point}
 end {cam=w | c pose cheer ; m pose cheer ; v pose cheer ; v emo laugh ; fx petals}

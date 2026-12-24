@@ -17,7 +17,7 @@ k: కాపలా భటుడు, వంటవాడు, తోటమాలి
 gd: నేను కాదు మహారాజా! {cam=m:gd | gd pose bow}
 ck: నాకు గరిటె తప్ప ఏమీ తెలియదు రాజా! {cam=m:ck | ck pose pray}
 t: అయ్యో! నేను పూలు మాత్రమే కోస్తాను రాజా! {cam=c:t | t emo sly ; t pose akimbo}
-k: ఎవరూ ఒప్పుకోవడం లేదు! ఇప్పుడు ఏం చెయ్యాలి? {cam=m:k | k pose think ; k emo sad}
+k: ఎవరూ ఒప్పుకోవడం లేదు! ఇప్పుడు ఏం చెయ్యాలి? {cam=c:k | k pose think ; k emo sad}
 # palace mood=grand
 at k .9 -.5 <f idle neutral ; c -.75 .3 >f ; m -1.5 .45 >f ; h -2.3 0 >f
 c: రాజా! మా దగ్గర ఒక మాయా గంట ఉంది! {s cam=m:c | c pose up ; c emo happy ; k emo shock}

@@ -35,13 +35,13 @@ n: ఊరంతా అల్లకల్లోలం! ముందు చున�
 at c -.9 .3 >f scared scared ; m -1.6 .5 >f scared scared ; i 1.5 0 <f idle angry
 pr q chalk 0,1,0 on=c glow=.8
 m: అన్నా! వెంటనే పంజరం గీయి! {s cam=c:m | i size 1.3 ~0 ; m pose point}
-c: ఆగు! సింహం కళ్ళు చూడు. కోపం కాదు... ఆకలి! {s cam=c:c/c:i | i size 1.3 ~0 ; i emo sad ; c emo neutral ; c pose think}
+c: ఆగు! సింహం కళ్ళు చూడు. కోపం కాదు... ఆకలి! {s cam=c:c/m:i | i size 1.3 ~0 ; i emo sad ; c emo neutral ; c pose think}
 n: చున్ను భయాన్ని పక్కన పెట్టి, ఆలోచించి గీశాడు. {s cam=w | i size 1.3 ~0 ; i emo sad ; c pose up ; c emo happy ; fx sparkle c}
 # forest mood=happy
 at c -.7 .3 >f idle happy ; m -1.5 .5 >f idle happy ; i 1.2 0 <f idle happy
 pr p1 pot .15,0,.6 s=.9 hide ; p2 laddus .55,0,.8 s=1.4 hide
 c: ఇదిగో! కడుపు నిండా తిను సింహం మామా! {s cam=w | i size 1.3 ~0 ; p1 show @.5 ; p2 show @.8 ; fx burst .3,.6,.7 @.5 ; c pose give @.5 ; i emo laugh @1}
-i: గర్... హాయ్! ఎవరూ నన్ను ఇంత ప్రేమగా పలకరించలేదు! {s cam=c:i | i size 1.3 ~0 ; i emo happy ; fx hearts i}
+i: గర్... హాయ్! ఎవరూ నన్ను ఇంత ప్రేమగా పలకరించలేదు! {s cam=m:i | i size 1.3 ~0 ; i emo happy ; fx hearts i}
 m: ఇది పెద్ద పిల్లి అన్నా! {s cam=c:m/t:m,i | i size 1.3 ~0 ; m emo laugh ; m pose laugh}
 # school mood=happy
 at t -2.0 -.6 >f shock shock ; i 1.7 -.4 <f idle happy ; c -.5 .3 f floor happy ; m .2 .4 f floor happy ; k .9 .5 f floor laugh

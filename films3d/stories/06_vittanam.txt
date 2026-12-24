@@ -8,8 +8,8 @@ m: నేను కాదు అమ్మమ్మా! కుక్క పగల
 title {cam=w}
 # forest mood=day
 at s -1.2 .2 >f give happy ; m .7 .25 <f idle happy ; c 1.5 .1 <f idle happy
-pr e seed 0,.9,.5 glow=.7 s=1.5
-s: ఇది మాయా విత్తనం. నిజం వింటే పెరుగుతుంది. అబద్ధం వింటే ఎండిపోతుంది! {s cam=w/c:s | e to .45,.85,.5 @60% ~.8 ; fx sparkle e}
+pr e seed 0,.75,.55 glow=.7 s=.8
+s: ఇది మాయా విత్తనం. నిజం వింటే పెరుగుతుంది. అబద్ధం వింటే ఎండిపోతుంది! {s cam=w/c:s | e to .4,.62,.62 @60% ~.8 ; fx sparkle e}
 m: నేను రోజూ నీళ్ళు పోస్తా తాతా! {cam=m:m | m pose give ; m emo laugh}
 # village mood=happy
 at m -.6 .3 >f ; c 1.0 .3 <f idle happy

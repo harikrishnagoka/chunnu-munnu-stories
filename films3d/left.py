@@ -10,7 +10,7 @@ for f in sorted((H / 'stories').glob('*.txt')):
     for sh in S['shots']:
         for l in sh['L']:
             if not l[1]: continue
-            n += 1; k = build.kind(S, l[0])
-            if not (H / 'voice' / s / f'{build.vkey(k, l[1])}.ogg').exists(): miss[k] = miss.get(k, 0) + 1
+            n += 1; k = build.kind(S, l)
+            if not (H / 'voice' / s / f'{build.vkey(S, l)}.ogg').exists(): miss[k] = miss.get(k, 0) + 1
     tot[s] = len(miss); print(f'{s:11} {n:3} lines, missing', miss or 'none')
 print('requests needed', sum(tot.values()))
