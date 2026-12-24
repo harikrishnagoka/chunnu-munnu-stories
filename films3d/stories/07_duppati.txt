@@ -1,0 +1,56 @@
+@ duppati | మాయా దుప్పటి | The Magic Blanket | పంచుకుంటే పెరిగే దుప్పటి! | పంచుకుంటే తగ్గదు, పెరుగుతుంది!
+cast k chinni, y amma, p poor, c chunnu, m munnu, v trader, o ammamma, d dog, g calf, r ramu, h thatha
+thumb set=village tod=night text="చలి.. చలి.. చలి!" px=170 y=.87 t=2 view=0,1.15,4.3>0,.88,0 || at k -.8 .2 >f give happy ; p .85 .1 <f scared sad ; d 1.7 .4 <f idle sad || pr b blanket .05,.55,.45 s=1.25 glow=.5 ; f fire -1.75,0,-.4 || do fx snow
+# village tod=night mood=night
+at k -.7 .2 >f give happy ; p .8 .1 <f scared sad ; d 1.8 .4 <f idle sad
+pr b blanket -.1,.55,.4 s=1.2 glow=.5
+p: చలిగా ఉంది తల్లీ... నాకు దుప్పటి లేదు! {s cam=t:k,p/c:p | fx snow ~9 ; p cry 1}
+title {cam=w | fx snow ~5}
+# hut tod=insidenight mood=night
+at k -.4 .2 >f idle happy ; y 1.0 .1 <f stir happy
+pr s stove .55,0,.55 ; t pot .55,.2,.55 s=.7 ; b blanket -1.5,0,.3 s=.9
+n: అది వణికించే చలికాలం. చిన్ని ఇంట్లో ఉన్నది ఒక్కటే దుప్పటి. {cam=w}
+y: ఇది మీ నాన్నమ్మ నేసిన దుప్పటి. జాగ్రత్తగా దాచుకో! {cam=m:y | y pose give}
+k: సరే అమ్మా! ఇది ఎంత వెచ్చగా ఉందో! {cam=c:k | b to -.2,.5,.5 ~.6 ; k pose hold ; k emo laugh}
+# village tod=night mood=sad
+at p .7 .1 <f sit sad .05 ; k -2.2 .2 >f
+pr b blanket 0,.5,.4 on=k:front s=.9 ; w stone .7,-.1,-.05
+n: బయట చెట్టు కింద, ఒక ముసలి తాత చలికి వణుకుతున్నాడు. {cam=w | fx snow ~9 ; k walk -.5,.2 @.5 ~2 ; p pose scared}
+k: అమ్మ దాచుకోమంది. కానీ ఈ తాతకి చలి వేస్తోంది! {s cam=c:k | k emo sad ; k pose think ; fx snow ~6}
+k: తాతా! ఇదిగో, నా దుప్పటి కప్పుకోండి! {s cam=t:k,p | k emo happy ; k pose give ; b to .7,.45,.35 @.8 ~.7 ; b size 1.3 @.8 ~.7 ; p emo happy @1.4 ; fx snow ~6}
+p: మరి నీకో తల్లీ? నువ్వు కూడా రా, ఇద్దరం కప్పుకుందాం! {cam=c:p/m:k | p pose give ; fx snow ~6}
+# village tod=night mood=magic
+at k .1 .25 f floor happy ; p .9 .1 f floor happy
+pr q quilt .5,.62,.75 s=.7 rx=-1.0
+n: అద్భుతం! ఇద్దరు కూర్చోగానే, దుప్పటి ఇద్దరికీ సరిపోయేంత పెరిగింది! {s cam=w hold=.4 | q size 1 @.6 ~1.4 ; q glow .8 @.6 ; fx sparkle .5,.9,.8 @.8 ; k emo shock @1 ; p emo shock @1 ; k emo laugh @3 ; p emo laugh @3}
+# village tod=night mood=happy
+at k .1 .25 f floor laugh ; p .95 .1 f floor happy ; c -.85 .3 f floor laugh ; m -.4 .4 f floor laugh ; d 1.7 .4 <f idle happy ; r -1.7 .2 f floor happy ; g 2.6 0 <f idle happy
+pr q quilt .1,.62,.85 s=1.3 rx=-1.0 ; f fire .1,0,1.75 s=.8
+c: చిన్నీ! మాకూ చోటుందా? చలి చంపేస్తోంది! {s cam=w | fx snow ~5}
+k: రండి రండి! ఎంతమంది వస్తే అంత పెద్దదవుతుంది! {s cam=w | q size 1.65 @.5 ~1.4 ; fx sparkle .1,.9,.9 ; k pose floor}
+m: హాయిగా ఉంది! ఇది దుప్పటి కాదు, అమ్మ ఒడి! {cam=t:c,m | fx hearts m}
+# village tod=night mood=sneak
+at v 1.6 .2 <f akimbo sly ; k -.8 .2 >f idle happy
+pr b blanket 0,.5,.3 on=k:front s=1.1
+v: అంత పెద్ద మాయా దుప్పటా? నా ఒక్కడికే కావాలి! {s cam=m:v/c:v | v emo sly}
+n: పుల్లయ్య దుప్పటి లాక్కుని, ఇంటికి పరిగెత్తాడు! {s cam=w | v walk -.2,.2 ~.6 ; v pose pull @.6 ; b on v:front @1.2 ; k pose shock @1.2 ; k emo sad @1.2 ; v run 3.8,.3 @1.5 ~1.6}
+# hut tod=insidenight mood=sneak
+at v 0 .15 f sit laugh .05
+pr q quilt 0,.72,.75 s=1.1 rx=-1.0 ; z cot 0,0,-.2
+v: హాయ్! అంతా నాదే! ఎవరికీ ఇవ్వను! {s cam=w | v emo laugh}
+n: అంతే! దుప్పటి చిన్నదైపోయింది. ఇంకా చిన్నదైపోయింది. చేతి రుమాలు అంత! {s cam=w hold=.4 | q size .7 @.6 ~.6 ; v emo shock @.9 ; q size .4 @1.9 ~.6 ; v pose shock @2 ; q size .16 @3.3 ~.7 ; fx ask v @3.8}
+v: అయ్యో! నా కాలి వేలికి కూడా సరిపోవడం లేదు! హ... హాచ్! {s cam=c:v/m:v | v pose scared ; v emo scared ; v cry 1}
+# village tod=night mood=sad
+at k -.6 .2 >f idle neutral ; v .9 .2 <f scared sad ; c -1.5 0 >f ; m -2.1 .3 >f
+pr b blanket .3,.7,.5 s=.35
+v: చిన్నీ! నీ దుప్పటి నువ్వే తీసుకో. నాకు జ్వరం వచ్చింది! {s cam=m:v | v cry 1 ; fx snow ~7}
+c: వద్దు చిన్నీ! అతను మన దుప్పటి దొంగిలించాడు! {cam=m:c | c emo angry ; c pose point ; fx snow ~5}
+k: కానీ మామకి కూడా చలి వేస్తోంది కదా! రండి మామా, కూర్చోండి! {s cam=c:k | k emo happy ; k pose give ; fx snow ~6}
+# village tod=night mood=happy
+at k -.1 .25 f floor laugh ; v .85 .1 f floor happy ; c -1.0 .3 f floor laugh ; m -.55 .45 f floor laugh ; p 1.7 .15 f floor happy ; r -1.8 .2 f floor happy ; o -2.6 0 f floor happy ; h 2.6 0 f floor happy
+pr q quilt 0,.62,.85 s=1.0 rx=-1.0 ; f fire 0,0,1.8 s=.8
+n: దుప్పటి మళ్ళీ పెరిగింది! ఈసారి ఊరంత పెద్దది! {s cam=W hold=.6 | q size 2.4 @.6 ~2 ; fx sparkle 0,1,1 @.6 ; v emo shock @1 ; v emo laugh @2.4 ; fx snow ~8}
+v: ఇంత వెచ్చదనం, నా బంగారంలో కూడా లేదు! {cam=c:v | v emo happy ; v cry 1}
+o: పంచుకుంటే ఏదీ తగ్గదు రా. ప్రేమ అంటే అదే! {cam=m:o}
+k: ఈ చలికాలంలో, మీరు ఎవరికి దుప్పటి ఇస్తారు? {cam=c:k | k face f ; k emo happy}
+end {cam=w | fx snow ; fx hearts k}

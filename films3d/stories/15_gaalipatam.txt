@@ -1,0 +1,54 @@
+@ gaalipatam | మాయా గాలిపటం | The Magic Kite | గాలిపటం ఎత్తుకెళ్ళింది! | పండగ అందరిదీ! పక్షులది కూడా!
+cast c chunnu, m munnu, b parrot, f1 sparrow, f2 parrot, f3 crow, h thatha, a ammamma, k chinni, r ramu, v trader
+thumb set=sky text="మున్ను ఎగిరిపోయాడు!" px=165 y=.88 t=1 view=0,1.6,5.0>0,1.15,0 || at m 0 .1 f hang shock .55 ; b -1.3 .1 >f idle shock .9 ; f3 1.3 .1 <f idle shock .9 || pr q kite 0,2.05,0 s=1.0 glow=.3
+# sky mood=grand
+at m 0 .1 f hang shock .4 ; b 1.5 0 <f idle shock 1.1
+pr q kite .1,2.15,0 s=1.2 float=1
+m: అన్నా! కాపాడు! గాలిపటం నన్ను పైకి తీసుకెళ్ళిపోతోంది! {s cam=w/c:m hold=.3 | m y .9 ~2.5 ; q to .1,2.65,0 ~2.5 ; m cry 1 @60%}
+title {cam=w}
+# village mood=happy
+at c -.8 .4 >f cheer laugh ; m .1 .5 f idle happy ; k 1.0 .2 <f cheer laugh ; h -2 0 >f idle happy ; r 1.9 .1 <f cheer laugh
+pr q1 kite -1.6,2.5,-1 s=.7 float=1 ; q2 kite 1.6,2.7,-1.4 s=.7 float=1 ; q3 kite .1,3,-2 s=.6 float=1
+n: సంక్రాంతి వచ్చేసింది! ఆకాశం నిండా గాలిపటాలు! {cam=e/W | fx petals}
+c: నా గాలిపటం అందరిదీ కోసేస్తుంది! ఎందుకంటే, నా దారం గాజు దారం! {s cam=m:c | c emo sly ; c pose akimbo}
+h: చున్నూ! గాజు దారం వద్దు రా! పక్షుల రెక్కలు తెగిపోతాయి! {s cam=c:h | h emo scared ; h pose point}
+c: ఏం కాదు తాతా! ఒక్కసారి గెలుస్తా! {cam=c:c | c emo laugh}
+# village mood=sad
+at c -1.2 .3 >f up laugh ; m -.3 .4 >f up happy ; b 1.8 -.2 <f fly shock 2.6
+pr q1 kite .7,2.7,-.6 s=.8 float=1
+n: అంతలో, ఆకాశం నుంచి ఒక చిన్న చిలుక, గిరగిరా తిరుగుతూ పడిపోయింది. {s cam=w | b spin 2 @.8 ~1.6 ; b fly 1.0,.05,.4 @.8 ~1.6 ; c pose shock @2.2 ; c emo shock @2.2 ; m emo shock @2.2 ; fx leaves b}
+m: అన్నా! దీని రెక్కకి, నీ దారం చుట్టుకుంది! {s cam=c:m | m emo sad ; m cry 1 ; b at 1.0,.4,<f,.05}
+c: నేను... నేను గెలవాలనుకున్నా. దీన్ని బాధపెట్టాలని కాదు! {s cam=c:c | c emo sad ; c cry 1 ; b at 1.0,.4,<f,.05}
+# hut tod=insidenight mood=sad
+at c -.7 .3 >f give sad ; m -1.4 .4 >f idle sad ; b .3 .4 f idle sad .3 ; a 1.4 0 <f idle sad
+pr z basket .3,0,.4 s=1.1
+n: రాత్రంతా ఇద్దరూ మేలుకుని, పసుపు రాసి, నీళ్ళు తాగించారు. {cam=w}
+a: ప్రాణం పోయడం, గాలిపటం ఎగరెయ్యడం కంటే గొప్ప రా! {cam=m:a | a emo happy ; c emo happy}
+# hut mood=magic
+at c -.8 .3 >f idle happy ; m -1.5 .5 >f idle happy ; b .5 .3 <f idle happy .5
+pr z basket .5,.0,.3 s=1.2 ; q kite .5,.9,-.2 s=.9 hide
+b: నన్ను కాపాడారు! ఇదిగో, మా పక్షుల మాయా గాలిపటం! {s cam=c:b/w | q show @1 ; q glow .9 @1 ; fx burst .5,1.2,0 @1 ; c pose shock @1.2 ; m pose cheer @1.4 ; m emo laugh @1.4}
+# field mood=happy
+at m 0 .3 f up laugh ; c -1.2 .3 >f idle laugh ; h 1.6 0 <f idle happy
+pr q kite .5,1.9,0 s=1.0 glow=.5
+m: గాలి భలే ఉంది! ఎగురు గాలిపటమా! {s cam=w | q to .3,2.3,0 ~1.2 ; m pose hang @1.2 ; m emo shock @1.6 ; m fly .1,1.4,.2 @1.6 ~1.8 ; q to .1,3.4,0 @1.6 ~1.8 ; c pose shock @1.8 ; c emo shock @1.8 ; h pose shock @2 ; h emo shock @2}
+c: మున్నూ! గట్టిగా పట్టుకో! {s cam=c:c/h:c | c pose up ; c emo scared}
+# sky mood=grand
+at m 0 .1 f hang shock .5 
+pr q kite .1,2.25,0 s=1.2 float=1
+m: అమ్మో! ఊరు చీమలా కనిపిస్తోంది! చెయ్యి జారిపోతోంది! {s cam=l:m/c:m | m cry 1 ; m emo scared ; fx shake .5}
+# sky mood=sneak
+at m 0 .1 f fly scared 2.2 ; b -2.6 0 >f fly happy .5 ; f1 2.6 0 <f fly happy .6 ; f2 -3 .3 >f fly happy .3 ; f3 3 .3 <f fly happy .3
+n: చెయ్యి జారింది! మున్ను పడిపోతున్నాడు! కానీ, ఒక్కసారిగా వందల రెక్కల చప్పుడు! {s cam=w hold=.4 | m fly 0,.75,.1 @.2 ~3 ; b fly -.75,.5,.1,>f @2 ~1.2 ; f1 fly .75,.5,.1,<f @2 ~1.2 ; f2 fly -.4,.3,.45,>f @2.2 ~1.2 ; f3 fly .4,.3,.45,<f @2.2 ~1.2 ; fx leaves m @2 ; m pose floor @3.3 ; m emo laugh @3.5}
+b: భయపడకు మున్నూ! నువ్వు మమ్మల్ని కాపాడావ్. ఇప్పుడు మా వంతు! {s cam=c:b/w | b at -.75,.1,>f,.5 ; f1 at .75,.1,<f,.5 ; f2 at -.4,.45,>f,.3 ; f3 at .4,.45,<f,.3 ; m at 0,.1,f,.75 ; m pose floor ; m emo laugh ; fx hearts m}
+# village mood=happy
+at c -.7 .4 >f cheer laugh ; m .3 3 f ; h -1.7 0 >f cheer laugh ; k 1.4 .2 <f cheer laugh ; b .9 .3 <f fly happy 1.5 ; f1 -.2 0 f fly happy 1.8
+n: పక్షులన్నీ కలిసి, మున్నుని సురక్షితంగా నేల మీద దించాయి! {s cam=w | m at .2,.4,f,1.7 ; m pose floor ; m emo laugh ; m y 0 @.4 ~1.6 ; m pose cheer @2 ; fx petals}
+c: తాతా! గాజు దారం, ఇదిగో తీసి పారేస్తున్నా! {s cam=m:c | c pose give ; c emo neutral}
+# village mood=happy
+at c -1.0 .4 >f idle laugh ; m -.2 .5 f idle laugh ; k .7 .4 f idle laugh ; h 1.7 0 <f idle happy ; b 1.1 .5 <f idle happy .9 ; a -2 0 >f idle happy ; r 2.5 .1 <f idle happy
+pr q1 kite -1.6,2.5,-1 s=.8 float=1 ; q2 kite 1.6,2.7,-1.4 s=.8 float=1 ; q3 kite .1,3,-2 s=.7 float=1 ; l1 laddus .3,0,1.0 s=1.2
+n: ఆ రోజు నుంచి ఆ ఊళ్ళో, అందరూ నూలు దారంతోనే గాలిపటాలు ఎగరేశారు! {cam=W/w | fx petals}
+b: థాంక్స్ చున్నూ! థాంక్స్ మున్నూ! సంక్రాంతి శుభాకాంక్షలు! {cam=c:b | b jump .3}
+c: గాజు దారం వాడమని, మీరు కూడా మాట ఇస్తారా? {cam=m:c | c face f ; c pose give}
+end {cam=w | c pose cheer ; m pose cheer ; k pose cheer ; h pose cheer ; fx petals}

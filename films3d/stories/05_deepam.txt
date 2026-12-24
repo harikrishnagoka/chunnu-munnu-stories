@@ -1,0 +1,59 @@
+@ deepam | మాయా దీపం | The Magic Lamp | ఆగని లడ్డూలు! | ఆలోచించి కోరుకోవాలి! అతి ఏదైనా కష్టమే!
+cast c chunnu, m munnu, j sage, a ammamma, k chinni, h thatha, w cow, r ramu, t teacher
+voices j spirit
+thumb set=hut text="లడ్డూల వర్షం!" px=200 y=.87 t=1.2 view=0,1.15,4.4>0,.9,0 || at c -.75 .2 >f shock shock ; m .8 .25 <f laugh laugh || pr l1 laddus 0,0,.5 s=1.9 ; l2 laddus -1.6,0,-.3 s=1.6 ; l3 laddus 1.6,0,-.3 s=1.6 ; d lamp 0,.75,.5 s=1.3 glow=.6
+# hut mood=magic
+at c -1.0 .2 >f shock shock ; m .4 .35 <f laugh laugh
+pr l1 laddus -.3,0,.6 s=1.5 ; l2 laddus 1.4,0,.2 s=1.8 ; l3 laddus -2.0,0,-.2 s=1.8 ; l4 laddus .9,0,-.7 s=2 ; l5 laddus -.6,0,-.8 s=2
+c: అమ్మో! లడ్డూలు ఆగడం లేదు! ఇల్లంతా నిండిపోతోంది! {s cam=w hold=.4 | l2 size 2.6 ~2 ; l3 size 2.6 ~2 ; l4 size 3 ~2 ; l5 size 3 ~2 ; m emo shock @60% ; m pose shock @60%}
+title {cam=w}
+# hut
+at a 1.3 .1 <f idle happy ; c -.4 .2 >f idle sad ; m -1.2 .3 >f idle happy
+pr b box .4,0,.4
+a: చున్నూ! ఈ పాత సామాను శుభ్రం చెయ్యి రా. {cam=w}
+c: ఎప్పుడూ పనే! నాకు ఆడుకోవడం అంటేనే ఇష్టం! {cam=m:c | c emo angry ; c pose akimbo}
+# hut tod=insidenight mood=magic
+at c -.75 .2 >f work neutral ; m .95 .25 <f lookdown happy ; j .15 -.7 f idle happy
+pr d lamp .1,0,.45 s=1.5
+m: అన్నా! ఈ దీపం భలే ఉంది. రుద్ది చూడు! {s cam=t:c,m look=d | j hide ; m pose point}
+n: గీకు గీకు! రుద్దగానే, దీపం నుంచి పొగ! {s cam=w hold=.3 | j hide ; c pose work ; d shake 1 @.4 ~1 ; d glow 1 @1 ; fx smoke .1,.9,-.3 @1.4 ~1.8 ; fx flash @1.8 ; j at .15,-.6,f,.35 @1.8 ; j pose up @1.8 ; c pose shock @1.8 ; m pose shock @1.8 ; c emo shock @1.8 ; m emo shock @1.8}
+j: ఆవ్! వంద ఏళ్ళుగా నిద్రపోతున్నా! మూడు కోరికలు కోరుకోండి! {s cam=m:j/c:j | j at .15,-.6,f,.35 ; j emo happy ; j pose up}
+c: మొదటి కోరిక! నాకు ఎప్పటికీ అయిపోని లడ్డూలు కావాలి! {s cam=c:c | c pose cheer ; c emo laugh}
+j: తథాస్తు! లడ్డూలు వచ్చేశాయి! {s cam=m:j | j pose up ; fx burst j}
+# hut mood=happy
+at c -.7 .3 f laugh laugh ; m .7 .4 f laugh laugh
+pr l1 laddus 0,0,.6 s=1.3
+c: అమ్మ్ అమ్మ్! ఇదే స్వర్గం! {cam=w | c pose floor ; m pose floor ; l1 size 1.6}
+c: రెండో కోరిక! ఎప్పటికీ బడి ఉండకూడదు! ఆటలే ఆటలు! {s cam=c:c | c pose cheer ; c emo laugh}
+m: అన్నా! కొంచెం ఆలోచించు! {cam=c:m | m emo scared ; m pose idle}
+# village
+at c -.8 .3 f dance laugh ; m .1 .4 f idle neutral ; r 1.2 .1 <f idle sad ; k 2 0 <f idle sad ; t -2.3 -.2 >f idle sad
+n: అనుకున్నట్టే బడి మాయం! రోజంతా ఆటలే ఆటలు! {cam=W | c spin 1 ~1}
+k: చున్నూ, నేను డాక్టర్ అవ్వాలి. బడి లేకపోతే ఎలా? {cam=c:k | k emo sad ; k cry 1}
+r: ఈ మందు మీద ఏం రాసి ఉందో, ఎవరికీ చదవడం రావడం లేదు! {cam=m:r/w | r pose give ; c pose idle ; c emo shock}
+# hut mood=sad
+at c -1.3 .2 >f idle sad ; m -2.0 .4 >f idle sad ; a 1.0 .1 <f shock scared
+pr l1 laddus 0,0,.6 s=2 ; l2 laddus 1.9,0,.1 s=2.4 ; l3 laddus -2.6,0,-.4 s=2.4 ; l4 laddus .6,0,-1 s=3 ; l5 laddus -.9,0,-1 s=3
+a: చున్నూ! లడ్డూలు తలుపులకి అడ్డం పడ్డాయి! బయటికి ఎలా వెళ్ళాలి? {s cam=w | a pose shock ; l1 size 2.4 ~2 ; l4 size 3.8 ~2 ; l5 size 3.8 ~2}
+c: నా కడుపు నొప్పి! ఇక లడ్డూ పేరు కూడా వినను! {s cam=c:c | c emo sad ; c cry 1 ; c pose cry}
+m: అన్నా! ఇంకా ఒక్క కోరికే మిగిలింది. జాగ్రత్తగా అడుగు! {s cam=c:m | m pose point ; m emo neutral}
+# hut tod=insidenight mood=magic
+at c -1.0 .3 >f think neutral ; m 1.2 .3 <f idle scared ; j .1 -.7 f akimbo sly .35
+pr d lamp .1,0,.6 s=1.3 glow=.6
+j: చివరి కోరిక! బంగారమా? రాజ్యమా? త్వరగా చెప్పు! {s cam=m:j | j emo sly}
+c: బంగారం కోరుకోనా? లేక బడి కోరుకోనా? {cam=c:c | c pose think ; fx ask c}
+n: చున్ను కళ్ళు మూసుకున్నాడు. చిన్ని కన్నీళ్ళు గుర్తొచ్చాయి. {cam=m:c | c shut 1 ; c emo sad}
+c: అంతా మళ్ళీ మామూలుగా మారాలి! అందరూ చదువుకోవాలి! {s cam=c:c/w | c shut 0 ; c pose up ; c emo happy ; j emo happy ; j pose cheer @60% ; fx burst j @80%}
+j: శభాష్! వంద ఏళ్ళలో, ఇంత మంచి కోరిక నేను వినలేదు! {s cam=c:j | j emo laugh ; j pose cheer}
+# school mood=happy
+at t -.9 -.6 f point happy ; c .3 .3 f floor happy ; m 1.05 .35 f floor happy ; k -.5 .45 f floor laugh ; r 1.9 .1 <f floor happy
+t: ఈ మందు పేరు ఎవరు చదువుతారు? {cam=w}
+r: నేను చదువుతా సార్! రోజుకి ఒక్క మాత్ర! {cam=m:r | r pose up ; r emo laugh}
+k: చున్నూ! చాలా థాంక్స్! {cam=t:k,c | k pose cheer ; c emo laugh ; fx hearts k}
+# hut
+at c -.8 .3 >f ; m .1 .4 f ; a 1.35 .1 <f idle happy
+pr l1 laddus .75,.6,.5 s=.8
+a: ఈ రోజు నీ కోసం ఒక్క లడ్డూ చేశాను. తింటావా? {cam=m:a | a pose give}
+c: ఒక్కటే చాలు అమ్మమ్మా! అది కూడా, సగం మున్నుకి! {cam=c:c/w | c emo laugh ; m emo laugh ; m pose cheer @50%}
+m: మీకు ఒక్క కోరిక దొరికితే, ఏం కోరుకుంటారు? {cam=m:m | m face f ; m pose point ; m emo happy}
+end {cam=w | c pose cheer ; m pose cheer ; fx petals}

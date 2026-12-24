@@ -1,0 +1,56 @@
+@ vittanam | మాయా విత్తనం | The Magic Seed | అబద్ధం చెప్తే ఎండిపోతుంది! | నిజం చెప్పడమే అసలైన ధైర్యం!
+cast m munnu, c chunnu, a ammamma, s sage, k chinni, d dog, r ramu
+thumb set=village tod=day text="అబద్ధం చెప్తే?" px=190 y=.87 t=1 view=0,1.2,4.3>0,.95,0 || at m -.85 .15 >f shock shock ; a .95 0 <f akimbo angry || pr g bitter .1,.42,.4 s=1.2 ; p seedpot .1,0,.35 s=1.5
+# village mood=sneak
+at m -.5 .2 >f scared scared ; a 1.2 0 <f akimbo angry
+pr p plant .35,0,.4 s=1.5
+m: నేను కాదు అమ్మమ్మా! కుక్క పగలగొట్టింది! {s cam=w/c:m hold=.3 | p size .5 @70% ~.8 ; fx leaves @70% ; m emo shock @75% ; fx bang m @75%}
+title {cam=w}
+# forest mood=day
+at s -1.2 .2 >f give happy ; m .7 .25 <f idle happy ; c 1.5 .1 <f idle happy
+pr e seed 0,.9,.5 glow=.7 s=1.5
+s: ఇది మాయా విత్తనం. నిజం వింటే పెరుగుతుంది. అబద్ధం వింటే ఎండిపోతుంది! {s cam=w/c:s | e to .45,.85,.5 @60% ~.8 ; fx sparkle e}
+m: నేను రోజూ నీళ్ళు పోస్తా తాతా! {cam=m:m | m pose give ; m emo laugh}
+# village mood=happy
+at m -.6 .3 >f ; c 1.0 .3 <f idle happy
+pr p seedpot .2,0,.4 s=1.6 ; q plant .2,0,.4 s=.3 hide
+m: విత్తనమా! ఈ రోజు నేను కూరగాయలు అన్నీ తిన్నాను! {cam=t:m,c | q show @70% ; q size 1.0 @70% ~.8 ; fx sparkle q @70% ; m pose cheer @80%}
+c: అరే! నిజంగానే మొలక వచ్చింది! {cam=p:q,1.8/c:c | c pose shock ; c emo shock}
+n: రోజుకో నిజం, రోజుకో ఆకు! మొక్క ముద్దుగా పెరిగింది. {cam=w | q size 1.7 ~2 ; m pose dance ; c pose dance ; fx petals}
+# hut mood=sneak
+at m -1.4 .3 >f dance laugh
+pr b bigpot .8,0,0 s=.45
+n: ఒక రోజు ఇంట్లో బంతి ఆడుతూ, మున్ను అమ్మమ్మ కుండకి తగిలాడు. {s cam=w | m run .1,.2 @.3 ~1 ; b shake 1.5 @1.3 ~.8 ; b rz 1.7 @1.9 ~.5 ; fx smoke .9,.4,.3 @2.2 ; fx shake .8 @2.2 ; m pose shock @2.2 ; m emo shock @2.2}
+m: అయ్యో! అమ్మమ్మ ఎంతో ఇష్టంగా దాచుకున్న కుండ! {s cam=c:m | m emo scared ; m pose scared}
+# hut mood=sad
+at m -.7 .3 >f idle scared ; a 1.2 .1 <f shock sad ; d -2 .4 >f
+a: ఎవరు పగలగొట్టారు రా? మా అమ్మ ఇచ్చిన కుండ అది! {cam=m:a | a emo sad ; a cry 1}
+m: అది... కుక్క! మన కుక్కే పడేసింది అమ్మమ్మా! {s cam=c:m/w | m emo scared ; m pose pointL @40% ; m face d @40%}
+n: పాపం కుక్క! ఏ తప్పూ చెయ్యకుండానే, బయటికి వెళ్ళిపోయింది. {cam=m:d | d emo sad ; d walk -3.6,.6 @1 ~2.6}
+# village mood=sad
+at m -.7 .3 >f shock shock ; c 1.0 .2 <f idle sad
+pr q plant .15,0,.4 s=1.6
+n: మరుసటి రోజు, మొక్క సగం ఎండిపోయింది! {s cam=p:q,2/w | q size .9 @.4 ~1.4 ; q rz .35 @.4 ~1.4 ; fx leaves}
+c: మున్నూ! నువ్వు ఏదైనా అబద్ధం చెప్పావా? {s cam=c:c | c pose akimbo ; c emo neutral}
+m: లేదు! అస్సలు లేదు! {s cam=c:m/w | m emo scared ; q size .5 @60% ~.6 ; q rz .8 @60% ~.6 ; fx bang m @70%}
+c: చూడు! ఇంకా ఎండిపోయింది! {s cam=t:m,c look=q | c pose point ; c emo shock ; m pose scared}
+# hut tod=insidenight mood=sad
+at m .2 .2 f floor sad
+pr q plant .95,0,.3 s=.45
+n: ఆ రాత్రి మున్నుకి నిద్ర పట్టలేదు. బయట చలిలో కుక్క ఏడుపు. {cam=w | m cry 1 ; q rz .8 ~0}
+m: అబద్ధం చెప్పినప్పటి నుంచి, నా గుండె బరువుగా ఉంది. {cam=c:m | m emo sad}
+m: నిజం చెప్తే, అమ్మమ్మ కొడుతుందేమో? కానీ, నేను చెప్తా! {s cam=m:m | m cry 0 ; m pose idle @60% ; m emo neutral @60%}
+# hut mood=sad
+at m -.6 .3 >f pray sad ; a 1.0 .1 <f idle neutral
+m: అమ్మమ్మా! కుండ పగలగొట్టింది నేనే! కుక్క కాదు! నన్ను క్షమించు! {s cam=c:m | m cry 1}
+a: నాకు నిన్ననే తెలుసు రా. నువ్వు చెప్తావా లేదా అని చూశాను! {s cam=c:a | a emo happy}
+a: కుండ పగిలితే అతికించొచ్చు. నమ్మకం పగిలితే కష్టం! {cam=m:a/t:m,a | a pose give ; m cry 0 ; m emo happy ; fx hearts a}
+# village mood=magic
+at m -.95 .3 >f idle happy ; c 1.35 .2 <f ; a 2.2 -.2 <f idle happy ; d -2 .2 >f idle happy
+pr q plant .2,0,.4 s=.5 ; t magictree .2,0,-1.0 s=.12 hide
+c: మున్నూ! ఇటు చూడు! నీ మొక్క! {cam=c:c look=q | c pose point ; c emo shock}
+n: ఎండిన మొక్క, ఒక్క క్షణంలో పెద్ద చెట్టుగా మారింది! {s cam=w hold=.8 | q glow 1 ; fx burst .2,1.2,.3 @.9 ; q hide @1 ; t show @1 ; t size 1.15 @1 ~1.6 ; m pose cheer @1.6 ; m emo laugh @1.6 ; c pose cheer @1.7 ; c emo laugh @1.7 ; fx petals @1.5}
+m: నువ్వు కూడా నన్ను క్షమించు రా కుక్కా! {cam=m:m/t:m,d | m face d ; m pose give ; d emo happy ; d jump .3 @70% ; fx hearts d}
+a: అబద్ధం ఈజీగా ఉంటుంది. కానీ నిజమే నిన్ను పెద్దవాణ్ణి చేస్తుంది! {cam=m:a}
+c: మీరు ఎప్పుడైనా, భయపడకుండా నిజం చెప్పారా? {cam=m:c | c face f ; c pose point ; c emo happy}
+end {cam=w | c pose cheer ; m pose cheer ; a emo laugh ; fx petals}

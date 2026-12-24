@@ -1,0 +1,64 @@
+@ ganta | దొంగని పట్టే గంట | The Truth Bell | ముట్టుకుంటే దొంగ దొరుకుతాడు! | నిజం ఎప్పటికీ దాగదు! తెలివే అసలైన మాయ!
+cast k king, q devi, gd guard, ck cook, t thief, c chunnu, m munnu, h thatha
+thumb set=palace text="దొంగ ఎవరు?" px=215 y=.86 t=1.4 view=0,1.35,4.9>0,1.0,0 || at t -1.25 0 >f scared scared ; ck 1.25 0 <f scared scared ; c 0 .9 f think sly || pr b bell 0,1.35,-.5 s=1.6 glow=.8 || do fx sparkle b
+# palace tod=insidenight mood=sneak
+at gd -1.5 .1 >f idle neutral ; ck -.2 -.1 f idle neutral ; t 1.1 .1 <f idle neutral
+pr b bell 0,2.1,-1.2 s=1.3 glow=.6
+n: ఈ ముగ్గురిలో ఒకడు దొంగ! మీరు కనిపెట్టగలరా? {s cam=w hold=.4 | fx ask gd @.6 ; fx ask ck @.9 ; fx ask t @1.2 ; gd emo scared @.8 ; ck emo scared @1 ; t emo sly @1.2}
+title {cam=p:b,1.6}
+# palace mood=grand
+at k 0 -1.6 f akimbo happy .3 ; q -1.4 -1.4 >f idle happy .3 ; gd 2.4 -.4 <f
+n: అనగనగా ఒక రాజుగారు. ఆయన కిరీటంలోని వజ్రం అంటే ప్రాణం. {cam=e/m:k}
+k: అయ్యో! నా వజ్రం ఏది? నిన్న రాత్రి ఇక్కడే ఉంది! {s cam=c:k/w | k pose shock ; k emo shock ; fx bang k ; q emo shock ; q pose shock}
+gd: రాజా! రాత్రి ఈ గదిలోకి వచ్చింది ముగ్గురే. {cam=m:gd | gd walk 1.5,.2 ~.6}
+# palace mood=grand
+at k 0 -1.6 f angry angry .3 ; gd -1.5 .3 >f scared scared ; ck 0 .3 f scared scared ; t 1.5 .3 <f scared scared
+k: కాపలా భటుడు, వంటవాడు, తోటమాలి! ఎవరు తీశారు చెప్పండి? {cam=W/c:k}
+gd: నేను కాదు మహారాజా! {cam=m:gd | gd pose bow}
+ck: నాకు గరిటె తప్ప ఏమీ తెలియదు రాజా! {cam=m:ck | ck pose pray}
+t: అయ్యో! నేను పూలు మాత్రమే కోస్తాను రాజా! {cam=c:t | t emo sly ; t pose akimbo}
+k: ఎవరూ ఒప్పుకోవడం లేదు! ఇప్పుడు ఏం చెయ్యాలి? {cam=m:k | k pose think ; k emo sad}
+# palace mood=grand
+at k .9 -.5 <f idle neutral ; c -.75 .3 >f ; m -1.5 .45 >f ; h -2.3 0 >f
+c: రాజా! మా దగ్గర ఒక మాయా గంట ఉంది! {s cam=m:c | c pose up ; c emo happy ; k emo shock}
+k: చిన్న పిల్లలు మీరు! దొంగని ఎలా పట్టుకుంటారు? {cam=c:k | k pose laugh ; k emo laugh}
+m: దొంగ ముట్టుకుంటే చాలు రాజా, గంట దానికదే మోగుతుంది! {s cam=c:m/t:c,m | m pose point ; k emo shock ; c emo sly}
+k: అయితే వెంటనే తీసుకురండి! {cam=m:k | k pose point}
+# palace tod=insidenight mood=sneak
+at c -1.0 .3 >f work sly ; m 1.0 .3 <f lookdown sly
+pr b bell 0,.75,0 s=1.7 big=1.6 ; cl blanket 0,2.4,.1 s=1.2 hide
+n: చీకటి గదిలో గంట పెట్టారు. కానీ చున్ను, మున్ను రహస్యంగా ఏదో చేశారు! {s cam=w/m:c | fx smoke 0,1.1,.3 @40% ~1.6 ; fx ask c @60%}
+m: అన్నా, దొంగ దొరుకుతాడంటావా? {cam=c:m | m pose think}
+c: ష్! గంటకి తెలుసు! {cam=c:c | c emo sly ; c pose point}
+# palace mood=sneak
+at k -2.2 -.3 >f akimbo neutral ; c -1.3 .6 >f ; m -.6 .75 >f ; gd .6 .2 <f idle neutral ; ck 1.5 .1 <f idle scared ; t 2.4 .2 <f idle neutral
+k: ఒక్కొక్కరూ లోపలికి వెళ్ళి, గంటని రెండు చేతులతో ముట్టుకుని రండి! {s cam=W/m:k | k pose point}
+# palace tod=insidenight mood=sneak
+at gd -2.8 .3 >
+pr b bell 0,.75,0 s=1.7 big=1.6
+n: భటుడు వెళ్ళాడు. ముట్టుకున్నాడు. గంట మోగలేదు! {cam=w | gd walk -.75,.2 ~1.4 ; gd pose give @1.5 ; gd emo scared @1.5 ; gd pose shock @80% ; gd emo happy @80%}
+# palace tod=insidenight mood=sneak
+at ck -2.8 .3 >
+pr b bell 0,.75,0 s=1.7 big=1.6
+n: వంటవాడు వెళ్ళాడు. ముట్టుకున్నాడు. గంట మోగలేదు! {cam=v | ck walk -.8,.2 ~1.4 ; ck pose give @1.5 ; ck emo scared @1.5 ; ck pose cheer @80% ; ck emo laugh @80%}
+# palace tod=insidenight mood=sneak
+at t -2.8 .3 >
+pr b bell 0,.75,0 s=1.7 big=1.6
+n: తోటమాలి వెళ్ళాడు. కానీ గంట దగ్గర ఆగిపోయాడు! {s cam=w | t walk -.9,.2 ~1.5 ; t emo scared @1.5 ; t pose scared @1.6}
+t: ముట్టుకోకపోతే ఎవరికి తెలుస్తుంది? హిహిహి! {s cam=c:t | t emo sly ; t pose think}
+# palace mood=grand
+at k -.2 -.8 f akimbo neutral ; c -1.4 .4 >f idle sly ; m -2.1 .6 >f idle sly ; gd .7 .3 f ; ck 1.5 .2 f ; t 2.3 .3 <f idle happy
+k: గంట ఒక్కసారి కూడా మోగలేదు! మీ మాయ అబద్ధమా? {s cam=m:k | k emo angry ; k pose angry}
+c: రాజా! అందరి చేతులూ చూడండి! {s cam=c:c | c pose point ; c emo sly}
+n: భటుడి చేతులు నలుపు! వంటవాడి చేతులు నలుపు! తోటమాలి చేతులు? తెల్లగా ఉన్నాయి! {s cam=m:gd/m:ck/c:t hold=.4 | gd pose shock ; ck pose shock ; t pose shock ; t emo shock @66% ; fx bang t @66%}
+m: గంటకి మసి పూశాం! నిజాయితీ ఉన్నవాళ్ళు ధైర్యంగా ముట్టుకున్నారు! {s cam=c:m/t:c,m | m pose up ; m emo laugh ; c pose akimbo}
+c: దొంగ మాత్రం, మోగుతుందని భయపడి ముట్టుకోలేదు! {s cam=c:c/m:t | c pose point ; t pose scared ; t emo scared}
+t: క్షమించండి రాజా! వజ్రం నా తలపాగాలో ఉంది! {s cam=m:t | t pose bow ; t cry 1 ; t emo sad}
+# palace mood=grand
+at k 0 -.6 f laugh laugh ; c -1.05 .4 f ; m 1.0 .45 f ; q -2.0 -.3 >f idle happy ; h 2.1 -.2 <f idle happy ; gd 3 .1 <f
+pr s sack 0,0,1 s=.7
+k: హహహ! అంటే అది మామూలు గంటేనా? {cam=m:k}
+m: మాయ గంటలో లేదు రాజా! తెలివిలో ఉంది! {cam=t:c,m | m pose point ; m emo laugh ; c emo laugh ; c pose cheer}
+k: శభాష్! ఇక నుంచి మీరే నా చిన్న మంత్రులు! {cam=m:k/w | k pose give ; k emo happy ; fx petals ; fx coins 0,1.2,.4}
+c: మీరైతే దొంగని ఎలా పట్టుకునేవాళ్ళు? కామెంట్‌లో చెప్పండి! {cam=t:c,m | c pose point ; c face f}
+end {cam=w | c pose cheer ; m pose cheer ; k pose cheer ; fx petals}

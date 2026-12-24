@@ -1,0 +1,61 @@
+@ gadiyaram | మాయా గడియారం | The Magic Clock | టైమ్ ఆగిపోయింది! | టైమ్ విలువైనది! అందరితో కలిసి గడపండి!
+cast c chunnu, m munnu, a ammamma, h thatha, k chinni, r ramu, w cow, b crow, v trader, y amma
+thumb set=village text="టైమ్ ఆగిపోయింది!" px=180 y=.87 t=1.5 view=0,1.2,4.5>0,.92,0 || at c 0 .7 f shock shock ; m -1.3 0 >f frozen laugh ; v 1.4 -.1 <f frozen shock || pr q clock .62,.75,1.0 s=1.2 glow=.5 || do m freeze ; v freeze
+# village mood=magic
+at c 0 .5 f shock shock ; m -1.2 0 >f frozen laugh ; v 1.35 0 <f frozen shock ; k 2.3 -.2 <f frozen laugh ; b -.6 -.3 >f idle happy 1.6
+pr q clock .55,.7,.8 s=1.1 glow=.6
+c: అందరూ ఆగిపోయారు! ఎవరూ కదలడం లేదు! {s cam=w/c:c hold=.3 | m freeze ; v freeze ; k freeze ; b freeze ; c emo shock ; fx bang c}
+title {cam=p:q,1.5}
+# hut
+at c .2 .2 f floor laugh ; y -1.4 0 >f akimbo angry ; m 1.4 .2 <f idle happy
+pr t kite .55,.3,.6 s=.5 rx=-.8
+y: చున్నూ! బడికి టైమ్ అయింది! లేవరా! {cam=m:y | y pose point}
+c: అయిదు నిమిషాలు అమ్మా! ఇంకో అయిదు నిమిషాలు! {s cam=c:c | c pose floor ; c emo laugh}
+n: చున్ను మాట ఎప్పుడూ ఇదే. అయిదు నిమిషాలు, అయిదు నిమిషాలు! {cam=w | m pose think}
+# hut tod=insidenight mood=magic
+at c -.6 .2 >f lookdown neutral
+pr x chest .6,0,0 s=1.1 ; q clock .6,.5,.2 s=1.1 hide
+n: ఆ రాత్రి తాతయ్య పెట్టెలో, ఒక పాత గడియారం మెరిసింది! {s cam=w | q show @1.2 ; q to .35,1.0,.5 @1.2 ~.9 ; q glow .9 @1.2 ; fx sparkle q @1.3 ; c emo shock @1.3 ; c pose shock @1.3}
+c: దీని మీద ఏదో రాసి ఉంది. బటన్ నొక్కితే, టైమ్ ఆగుతుంది! {s cam=c:c/p:q,1.3 | c pose hold ; c emo happy}
+# village mood=happy
+at c -.2 .5 f hold sly ; m 1.2 .1 <f dance laugh ; k 2 0 <f cheer laugh ; h -1.7 -.2 >f idle happy ; b .6 -.6 <f idle happy 1.6
+pr q clock 0,.7,.8 on=c s=.8
+c: ఒకటి, రెండు, మూడు! టిక్! {s cam=m:c | c pose up ; c emo laugh}
+n: టిక్! గాలి ఆగింది. కాకి ఆగింది. ఊరంతా బొమ్మల్లా ఆగిపోయింది! {s cam=W/w | fx flash ; m freeze ; k freeze ; h freeze ; b freeze ; c pose shock ; c emo shock @.5 ; c emo laugh @2.5}
+c: ఆహా! ఇక బడి లేదు! హోంవర్క్ లేదు! ఆటలే ఆటలు! {s cam=m:c | c pose dance ; c emo laugh}
+# market mood=happy
+at c -.5 .3 >f cheer laugh ; v 1.0 0 <f frozen angry
+pr l laddus .3,.1,.6 s=1.2
+c: ఎన్ని లడ్డూలు తిన్నా, ఎవరూ అడగరు! హహహ! {cam=w/m:c | v freeze ; c pose floor @50%}
+# village mood=sad
+at c .2 .4 f floor sad ; m 1.2 .1 <f dance laugh ; k 2 0 <f cheer laugh ; h -1.7 -.2 >f idle happy
+pr q clock -.5,0,.8 s=.9
+c: మున్నూ, రా ఆడుకుందాం! మున్నూ! మాట్లాడు రా! {s cam=t:c,m | m freeze ; k freeze ; h freeze ; c pose idle ; c walk .55,.2 ~.5 ; c emo sad @60%}
+n: ఎవరూ నవ్వరు. ఎవరూ పలకరు. ఆట ఉంది, కానీ ఆడేవాళ్ళు లేరు. {cam=W | m freeze ; k freeze ; h freeze ; c pose floor ; c emo sad}
+# hut mood=sad
+at c -.4 .3 >f idle sad ; a .9 .1 <f stir happy
+pr s stove .5,0,.5 ; t pot .5,.2,.5 s=.7
+c: అమ్మమ్మా! ఒక్కసారి నా పేరు పిలువు! ప్లీజ్! {s cam=c:c/t:c,a | a freeze ; c cry 1 ; c pose pray}
+# village mood=sad
+at c -.3 .3 >f work angry
+pr q clock .3,.2,.5 s=1.2 glow=.4
+c: ఆన్ అవ్వు! మళ్ళీ తిరుగు! ఎందుకు పని చెయ్యడం లేదు? {s cam=w | q shake 1 ~2 ; c emo scared}
+n: గడియారం మీద కొత్త అక్షరాలు మెరిశాయి. ఇతరులకి టైమ్ ఇస్తేనే, టైమ్ తిరుగుతుంది! {s cam=p:q,1.3/c:c | q glow 1 ; fx sparkle q ; c pose think}
+# village mood=day
+at c -.9 .3 >f work happy ; h .6 -.1 <f frozen happy
+pr f firewood -.2,0,.6 ; q clock 1.6,0,.6 s=1 glow=.3
+c: తాతయ్య కట్టెలు నేనే మోస్తా! అమ్మమ్మకి నీళ్ళు తెస్తా! {cam=w | h freeze ; c pose carry @.8 ; f on c:front @.8 ; c walk 1.2,.5 @1 ~2}
+c: మున్ను బొమ్మ, నేనే బాగు చేస్తా! {cam=m:c | h freeze ; c pose work ; f hide ; c emo happy}
+n: ఒక్కో మంచి పనికి, ముల్లు ఒక్కో అడుగు కదిలింది. టిక్... టాక్! {s cam=p:q,1.3 | h freeze ; q spin 0 ; q glow 1 ; q shake .5 ~2 ; fx sparkle q}
+# village mood=happy
+at c -.2 .4 f shock shock ; m 1.2 .1 <f dance laugh ; k 2 0 <f cheer laugh ; h -1.7 -.2 >f idle happy ; a -2.5 0 >f idle happy ; b .6 -.6 <f idle happy 1.6
+m: అన్నా! ఎందుకు ఏడుస్తున్నావ్? రా, ఆడుకుందాం! {s cam=w/m:m | fx flash ; fx burst c ; c emo laugh @.8 ; c cry 1 ; m walk .5,.25 @.4 ~.6 ; m pose give @1}
+c: మున్నూ! నువ్వు మాట్లాడావ్! అందరూ కదిలారు! {s cam=t:c,m | c pose cheer ; c emo laugh ; c cry 0 ; fx hearts c}
+# village tod=night mood=happy
+at c -.5 .4 f ; m .2 .5 f ; a 1.1 .1 <f idle happy ; h 1.9 0 <f idle happy ; k -1.4 .2 >f idle laugh ; r -2.2 0 >f idle laugh ; y 2.7 -.3 <f idle happy
+pr f fire -.1,0,1.6 s=.8
+a: చున్నూ! కొత్త సంవత్సరంలో నీకు ఏం కావాలి? {s cam=m:a}
+c: బొమ్మలు వద్దు అమ్మమ్మా. మీ అందరితో టైమ్ కావాలి! {s cam=c:c | c emo happy ; fx hearts c}
+c: ఇక అయిదు నిమిషాలు అనను! ఇప్పుడే వస్తా అంటా! {cam=m:c | c emo laugh ; c pose up}
+m: అందరికీ కొత్త సంవత్సరం శుభాకాంక్షలు! {cam=w | c face f ; m face f ; m pose wave ; c pose wave ; k pose cheer ; r pose cheer ; fx burst 0,2.6,-.6 ; fx coins 0,2.4,-.6}
+end {cam=w | c pose cheer ; m pose cheer ; k pose cheer ; fx burst 0,2.6,-.6 ; fx petals}

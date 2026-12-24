@@ -161,7 +161,7 @@ export function posePerson(c,st){const t=st.freeze??(st.t+st.seed*3.7);let p=ful
  const m=MOOD[st.emo]||MOOD.neutral,bt=((t+st.seed*1.31)%3.4),shut=st.pose==='sleep'||st.shut||(st.freeze==null&&st.emo!=='shock'&&bt<.13)||(st.emo==='laugh'&&st.pose==='laugh');
  const gx=.05*S(Math.floor(t/1.7)*2.4)+clamp(st.gaze||0,-1,1)*.06,gy=.022*S(Math.floor(t/2.1)*3.1);
  for(const e of c.eyes){const v=!shut;e.wh.visible=e.I.visible=e.lid.visible=e.lash.visible=v;e.shut.visible=!v;if(st.emo==='laugh'){e.shut.rotation.z=Math.PI*.1;e.shut.position.y=-.05}else{e.shut.rotation.z=Math.PI*1.1;e.shut.position.y=.05}
-  e.E.scale.setScalar(m[4]);e.I.position.set(gx,gy,0);e.I.scale.set(m[3],m[3],1);e.lid.rotation.x=m[2];e.br.rotation.z=Math.PI/2-.575+e.s*m[0];e.br.position.y=.17+m[1]*1.1+st.talk*.012*S(t*5)}
+  e.E.scale.setScalar(m[4]);e.I.position.set(gx,gy,0);e.I.scale.set(m[3],m[3],1);e.lid.rotation.x=m[2];e.br.rotation.z=Math.PI/2-.575+e.s*m[0];e.br.position.y=.17+m[1]*(c.o.hat==='turban'?.45:1.1)-(c.o.hat==='turban'?.045:0)+st.talk*.012*S(t*5)}
  const o=st.talk<.06?0:st.talk<.3?1:st.talk<.62?2:3;const tx=mouthTex(st.emo,o,c.lip);if(c.face.map!==tx){c.face.map=tx}
  for(const q of c.tears){const u=(t*.75+q.i*.5+(q.s>0?.2:0))%1;q.t.visible=!!st.cry;q.t.position.set(q.s*(.5+.1*u),-.05-.85*u,.93-.18*u*u);q.t.scale.set(.065*(1-.3*u),.1,.055)}}
 // ---------------------------------------------------------------- animals

@@ -1,0 +1,63 @@
+@ garite | మాయా గరిటె | The Magic Ladle | పాయసం వరద! | థాంక్స్ చెప్పడం మర్చిపోవద్దు!
+cast k cook, y amma, r ramu, c chunnu, m munnu, s sage, a ammamma, o king, p poor, d dog
+thumb set=market text="పాయసం వరద!" px=200 y=.87 t=1.5 view=0,1.3,4.6>0,1.0,0 || at k 0 -.2 f shock shock ; c -1.4 .3 >f laugh laugh ; m 1.4 .3 <f laugh laugh || pr t bigpot 0,0,.45 s=.42 glow=.5 ; g ladle .62,1.05,.4 s=1.1
+# market mood=happy
+at k .2 -.2 f shock shock ; c -1.4 .4 >f shock shock ; d 1.5 .3 <f idle happy
+pr t bigpot .2,0,.45 s=.45 glow=.6 big=1.2 ; p1 laddus -.6,0,.9 s=1.6 ; p2 laddus 1.1,0,.9 s=1.6
+k: ఆగు గరిటే ఆగు! పాయసం పొంగిపోతోంది! {s cam=w/c:k hold=.3 | t shake 1 ~3 ; fx smoke .2,1.2,.5 ; k cry 1 @50%}
+title {cam=w}
+# hut mood=sad
+at y .7 .1 <f stir sad ; r -.6 .3 >f idle sad
+pr sv stove .15,0,.5 ; t pot .15,.2,.5 s=.75
+y: రామూ, బియ్యం అయిపోయాయి నాన్నా. ఈ రోజు గంజి మాత్రమే. {cam=m:y/w | y emo sad}
+r: పర్లేదు అమ్మా! నువ్వు చేస్తే గంజి కూడా అమృతమే! {cam=c:r | r emo laugh}
+# forest
+at r -.9 .2 >f hold happy ; s 1.0 .1 <f scared sad
+pr l plate -.6,.7,.5 on=r s=.9
+s: బాబూ, ఆకలికి కళ్ళు తిరుగుతున్నాయి! {cam=m:s | s cry 1}
+r: నా గంజి మీరు తాగండి తాతా! {cam=t:r,s | r pose give ; l to .7,.8,.4 @.6 ~.6 ; s emo happy @1 ; s cry 0 @1}
+# forest tod=magic mood=magic
+at r -.8 .2 >f shock shock ; s .9 .1 <f give happy
+pr g ladle .1,.75,.4 s=1.4 glow=1 float=1
+s: ఇది మాయా గరిటె! కలిపితే పాయసం ఆగకుండా వస్తుంది! {s cam=w/p:g,1.6 | fx sparkle g}
+s: ఆపాలంటే ఒక్క మాట కావాలి. ప్రేమగా, థాంక్స్ అని చెప్పాలి! {s cam=c:s | s pose up}
+# village mood=happy
+at r .2 .1 f stir laugh ; c -1.2 .4 >f floor happy ; m -.6 .6 >f floor happy ; p 1.4 .3 <f floor happy ; a 2.2 .1 <f floor happy ; y -2.1 0 >f idle happy
+pr t bigpot .35,0,.5 s=.4 glow=.5 ; g ladle .35,.9,.5 s=1 ; l1 plate -1.1,0,.95 ; l2 plate -.45,0,1.1 ; l3 plate 1.35,0,.95
+n: రాము గరిటె తిప్పాడు. ఊరంతా కడుపు నిండా పాయసం! {s cam=w | g rz .4 ~.5 ; fx sparkle t}
+c: అబ్బ! జీడిపప్పు, కిస్మిస్! ఇంకో గిన్నె! {cam=c:c | c emo laugh}
+r: చాలు గరిటే! చాలా థాంక్స్! {s cam=m:r | r pose pray ; t glow 0 @60%}
+m: అరే! థాంక్స్ అనగానే ఆగిపోయింది! {cam=c:m | m emo shock}
+# village tod=evening mood=sneak
+at k -.3 .2 >f think sly
+k: హోటల్‌లో నేను వండక్కర్లేదు! ఆ గరిటె కొట్టేస్తా! {s cam=m:k/c:k | k emo sly}
+# hut tod=insidenight mood=sneak
+at r 1.3 -.3 f sleep happy ; k -2.8 .3 >
+pr g ladle .2,.1,.5 s=1.1 glow=.4
+n: అర్ధరాత్రి వంటాయన, గరిటెని దొంగిలించాడు. {cam=w | r shut 1 ; fx zzz r ; k walk -.1,.4 @.2 ~1.6 ; g on k @2 ; k emo laugh @2 ; k walk -3.2,.4 @2.3 ~1.4}
+# market mood=happy
+at k 0 -.2 f stir laugh ; o -1.6 .2 >f idle happy ; c 1.5 .4 <f idle neutral ; m 2.1 .5 <f idle neutral
+pr t bigpot .15,0,.4 s=.42 ; g ladle .15,.95,.4 s=1.1
+k: రండి రండి! రాజుగారికి కూడా నచ్చే పాయసం! {cam=w | k pose wave}
+o: ఘుమఘుమలు బాగున్నాయి! ఒక గిన్నె ఇవ్వు! {cam=m:o | o pose give ; o emo laugh}
+# market mood=happy
+at k 0 -.2 f stir laugh ; o -1.6 .2 >f idle happy ; c 1.5 .4 <f idle shock ; m 2.1 .5 <f idle shock
+pr t bigpot .15,0,.4 s=.42 glow=.7 ; g ladle .15,.95,.4 s=1.1
+n: గరిటె తిరిగింది. పాయసం వచ్చింది. వస్తూనే ఉంది! వస్తూనే ఉంది! {s cam=w | t shake 1 ~5 ; fx smoke .15,1.2,.5 @.5 ; k pose shock @2 ; k emo shock @2 ; o emo shock @2.4 ; o pose shock @2.4 ; fx swirl .15,1.2,.4 @1}
+k: ఆగు! స్టాప్! నిలబడు! చాలు చాలు! ఎందుకు ఆగడం లేదు? {s cam=c:k/w | k pose angry ; k emo angry ; t shake 1.4 ~4}
+o: ఓయ్! నా కిరీటం నిండా పాయసం! {s cam=c:o | o emo angry ; o pose angry}
+n: వీధులన్నీ పాయసం నది! కుక్క మాత్రం ఈత కొడుతోంది! {s cam=W hold=.3 | k pose scared ; k emo scared ; t size .6 ~2}
+# market mood=happy
+at k .2 -.2 f cry sad ; r -2.8 .5 > ; c 1.5 .4 <f point shock ; m 2.1 .5 <f idle shock ; o -2.1 -.2 >f angry angry
+pr t bigpot .35,0,.4 s=.5 glow=.7 ; g ladle .35,1.1,.4 s=1.1
+k: రామూ! కాపాడు! ఆ మంత్రం ఏంటో చెప్పు! {s cam=w | k cry 1 ; r run -.9,.5 ~1 ; t shake 1 ~4}
+r: అది మంత్రం కాదు మామా! నువ్వు ఎప్పుడూ చెప్పని మాట! {s cam=c:r | r emo sly ; r pose point ; t shake 1 ~4}
+c: మామా! థాంక్స్ చెప్పు! {s cam=c:c | c pose cheer ; t shake 1 ~2}
+k: థాం... థాంక్స్ గరిటె తల్లీ! {s cam=m:k/w hold=.6 | t shake 1 ~1 ; k pose bow @20% ; t glow 0 @80% ; fx burst .35,1.1,.5 @85%}
+# market mood=happy
+at k .2 -.1 f idle happy ; r -.8 .4 >f idle happy ; o -1.7 0 >f laugh laugh ; c 1.2 .4 <f ; m 1.9 .5 <f
+k: నాకు సాయం చేసినవాళ్ళకి, నేను ఒక్కసారి కూడా థాంక్స్ చెప్పలేదు! {cam=c:k | k emo sad}
+o: రామూ! ఈ రోజు నుంచి, నువ్వే ఊరి వంట పెద్దవి! {cam=m:o/t:o,r | o pose point ; o emo happy ; r pose cheer @50% ; r emo laugh @50%}
+m: ఈ రోజు మీరు ఎవరికి థాంక్స్ చెప్పారు? {cam=c:m | m face f ; m pose point}
+c: ముందు అమ్మకి చెప్పండి! {cam=t:c,m | c face f ; c emo laugh ; c pose wave}
+end {cam=w | c pose cheer ; m pose cheer ; r pose cheer ; k pose pray ; fx petals}

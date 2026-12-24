@@ -28,7 +28,7 @@ at p 1.35 .1 <f cry sad ; m -.35 .1 >f ; c -1.25 -.1 >f ; k 2.3 -.2 <f idle sad
 pr pot pot .5,0,.3 s=1.5 ; r1 roti 1.2,1,.1 on=p s=1.2 hide ; r2 roti .5,.9,.55 s=1.2 hide
 p: బాబూ, నా దగ్గర ఒక్క రొట్టే ఉంది. ఇంట్లో నలుగురం ఆకలితో ఉన్నాం. {cam=m:p/c:p | p pose give @.5 ; r1 show @.5 ; p cry 1}
 c: ఇందులో వెయ్యండి తాతా, చూడండి! {cam=t:m,p hold=.8 look=pot | r1 to .5,.75,.3 @.7 ~.5 ^.35 ; r1 hide @1.25 ; pot glow 1 @1.2 ; fx burst .5,1.1,.5 @1.7 ; r1 at .3,.95,.5 @1.75 ; r2 show @1.75 ; r1 to .2,1.25,.5 @1.75 ~.4 ; r2 to .85,1.25,.5 @1.75 ~.4 ; p cry 0 @1.7 ; p emo shock @1.75 ; p pose shock @1.75}
-p: నా కడుపు నిండింది! మీరు చల్లగా ఉండాలి! {cam=c:p | p emo happy ; p pose pray ; r1 hide ; r2 hide}
+p: నా కడుపు నిండింది! మీరు చల్లగా ఉండాలి! {cam=c:p | p emo happy ; p pose pray ; k emo happy ; r1 hide ; r2 hide}
 n: బట్టలు, బియ్యం, పుస్తకాలు! ఊరంతా సంతోషమే సంతోషం! {cam=w/v | c pose dance ; m pose dance ; k pose cheer ; k emo laugh ; p pose cheer ; fx hearts p ; fx petals}
 n: కానీ ఒకడు మాత్రం, చెట్టు చాటు నుంచి చూస్తున్నాడు. పిసినారి పుల్లయ్య! {cam=W | c pose idle ; m pose idle ; p pose idle ; k pose idle ; fx shake .5 @70%}
 # village tod=evening mood=sneak

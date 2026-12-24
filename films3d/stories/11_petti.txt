@@ -1,0 +1,51 @@
+@ petti | మూడు పెట్టెల రహస్యం | The Three Magic Chests | ఏ పెట్టె తెరవాలి? | పైకి కనిపించేది అంతా నిజం కాదు!
+cast k king, q devi, v trader, x thief, r ramu, c chunnu, m munnu, gd guard, h thatha, y amma
+thumb set=palace text="ఏ పెట్టె తెరవాలి?" px=180 y=.88 t=1 view=0,1.35,4.6>0,1.0,0 || at r 0 -.4 f think scared ; k -1.5 -.5 >f akimbo sly ; c 1.5 -.4 <f shock shock || pr a chest -1.15,0,.5 s=1 glow=.4 ; b box 0,0,.55 s=1.7 glow=.4 ; e box 1.15,0,.5 s=1.6
+# palace tod=insidenight mood=sneak
+at r 0 -.5 f think scared
+pr a chest -1.25,0,.4 s=1.05 glow=.5 big=1 ; b chest 0,0,.4 s=.95 big=1 ; e box 1.25,0,.4 s=1.3 big=1
+n: ఒక పెట్టెలో రాజ్యం! ఇంకో పెట్టెలో ప్రమాదం! ఏది తెరవాలి? {s cam=w hold=.3 | fx ask r ; a glow 0 @1.4 ; b glow .6 @1.4 ; b glow 0 @2.8 ; e glow .6 @2.8}
+title {cam=w}
+# palace mood=grand
+at k 0 -1.6 f sit neutral .3 ; q 1.5 -1.2 <f idle neutral .3 ; gd -2.2 -.3 >f
+k: నా తర్వాత ఈ రాజ్యాన్ని ఎవరు చూసుకుంటారు? {cam=e/m:k}
+q: తెలివి, మంచితనం, రెండూ ఉన్నవాళ్ళు కావాలి మహారాజా! {cam=m:q | q emo happy}
+k: అయితే ఒక పరీక్ష పెడదాం! మూడు మాయా పెట్టెలు! {s cam=c:k | k pose up ; k emo sly}
+# palace mood=grand
+at k -2.1 -.6 >f point happy ; v -.7 -.4 f idle sly ; x .3 -.5 f idle sly ; r 1.3 -.4 f idle neutral ; c 2.3 .1 <f idle happy ; m 2.9 .2 <f idle happy
+pr a chest -1.0,0,.7 s=.9 glow=.4 ; b chest .1,0,.7 s=.75 ; e box 1.1,0,.7 s=1.1
+k: ఒకటి బంగారు పెట్టె. ఒకటి వెండి పెట్టె. ఒకటి పాత చెక్క పెట్టె. {s cam=w | a glow .7 ; b glow .5 @33% ; e glow .4 @66%}
+k: ప్రతి పెట్టె మీద ఒక మాట రాసి ఉంది. చదివి ఆలోచించండి! {cam=m:k}
+# palace mood=sneak
+at v -.75 .1 >f idle sly
+pr a chest .3,0,.3 s=1.2 glow=.6 big=1.1
+v: నన్ను తెరిస్తే, నీకు కావాల్సిందంతా దొరుకుతుంది! ఆహా! {s cam=m:v/w | v pose point}
+v: బంగారం అంటేనే నేను! ఇదే నా పెట్టె! {s cam=c:v | v emo laugh ; v pose laugh}
+n: పుల్లయ్య పెట్టె తెరిచాడు. లోపల... తేనెటీగలు! {s cam=w hold=.5 | v pose give ; a shake 1 @.8 ~1 ; fx smoke .3,.8,.5 @1.8 ; fx swirl v @1.9 ~3 ; v pose scared @2 ; v emo shock @2 ; fx shake .8 @2}
+v: అమ్మో! కుట్టేశాయి! నాకు కావాల్సింది ఇది కాదు! {s cam=c:v/w | v cry 1 ; v emo scared ; v run -3.8,.4 @50% ~1.3 ; fx swirl v}
+# palace mood=sneak
+at x -.75 .1 >f idle sly
+pr b chest .3,0,.3 s=1.1 glow=.4 big=1.1
+x: నన్ను తెరిస్తే, నీకు తగినది దొరుకుతుంది! నాకు తగినది వెండే! {s cam=m:x/c:x | x emo sly ; x pose think}
+n: రంగడు వెండి పెట్టె తెరిచాడు. లోపల ఒక చీపురు! {s cam=w hold=.4 | x pose give ; b shake 1 @.8 ~.8 ; fx smoke .3,.8,.5 @1.8 ; x pose shock @2 ; x emo shock @2}
+k: హహహ! ఇన్నాళ్ళూ పని ఎగ్గొట్టావ్ కదా! నీకు తగినది చీపురే! {s off cam=c:x | x emo sad ; x pose lookdown}
+# palace mood=day
+at r -.8 .1 >f think neutral ; c -1.9 .3 >f idle happy ; m -2.5 .4 >f idle happy
+pr e box .35,0,.3 s=1.6 big=.8
+c: రామూ! తొందరపడకు! రాసింది చదువు! {cam=m:c | c pose up}
+r: నన్ను తెరిచేవాడు, తన దగ్గర ఉన్నది ఇవ్వడానికి సిద్ధంగా ఉండాలి! {s cam=c:r | r emo neutral}
+r: నా దగ్గర ఏముంది? అమ్మ ఇచ్చిన ఈ ఒక్క రొట్టే ఉంది. {s cam=m:r | r emo sad ; r pose hold}
+m: ఇవ్వడానికి భయం లేకపోతే, తెరువు రామూ! {cam=c:m | m emo happy ; m pose give}
+r: నేను సిద్ధమే! తెరుస్తున్నా! {s cam=w | r pose give ; r emo happy ; e shake 1 @.6 ~1}
+# palace tod=magic mood=magic
+at r -.8 .1 >f shock shock ; k 1.9 -.3 <f idle happy ; q 2.7 -.5 <f idle happy ; c -1.9 .3 >f ; m -2.5 .4 >f
+pr e box .35,0,.3 s=1.6 glow=1 ; t key .35,.5,.4 s=1.5 float=1 glow=.8
+n: వెలుగు! పాత పెట్టెలో, రాజ్యం తాళం చెవి! {s cam=w/p:t,1.6 hold=.4 | fx burst t @.3 ; t to .35,1.1,.4 @.3 ~1 ; c pose cheer @1.4 ; c emo laugh @1.4 ; m pose cheer @1.5 ; m emo laugh @1.5 ; r emo laugh @1.5}
+k: రాజు అంటే తీసుకునేవాడు కాదు. ఇచ్చేవాడు! శభాష్ రామూ! {s cam=m:k | k emo happy ; k pose give}
+r: రాజా! మొదట ఊళ్ళో అందరికీ బడి కావాలి! {s cam=c:r | r emo happy ; r pose up ; t hide}
+# palace mood=happy
+at r 0 -.3 f idle happy ; k -1.1 -.4 >f idle laugh ; y 1.1 -.2 <f cry happy ; c -1.9 .4 >f cheer laugh ; m 1.9 .4 <f cheer laugh ; gd 2.8 -.2 <f idle happy
+y: నా రామూ, ఇంత పెద్దవాడయ్యాడా! {cam=c:y/w | y pose give ; fx hearts r ; fx petals}
+k: ఈ రోజు నుంచి, రాము మన చిన్న రాజు! {cam=m:k | k pose point}
+c: మీరైతే ఏ పెట్టె తెరిచేవాళ్ళు? నిజం చెప్పండి! {cam=m:c | c face f ; c pose point}
+end {cam=w | c pose cheer ; m pose cheer ; r pose cheer ; r emo laugh ; fx coins 0,1.6,.2 ; fx petals}

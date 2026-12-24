@@ -7,7 +7,8 @@ import build
 H = Path(__file__).resolve().parent; KEY = os.environ['GEMINI_API_KEY']
 MODELS = os.environ.get('TTS', 'gemini-3.8-flash-tts gemini-2.5-flash-preview-tts').split(); HEAR = os.environ.get('HEAR', 'gemini-2.5-flash gemini-3.8-flash gemini-3.8-flash-lite').split()
 # cast type -> (voice, pitch, speed)
-V = dict(n=('Sulafat', 1, 1.06), ammamma=('Sulafat', 1, 1.04), amma=('Kore', 1.06, 1.06), chunnu=('Puck', 1.2, 1.06), munnu=('Achird', 1.32, 1.06), chinni=('Leda', 1.16, 1.06), ramu=('Puck', 1.3, 1.08), nanna=('Orus', 1, 1.05), trader=('Algenib', 1.04, 1.08), thief=('Fenrir', .96, 1.08), sage=('Charon', .92, 1), king=('Orus', .9, 1.04), thatha=('Charon', 1, 1.05), poor=('Iapetus', 1.02, 1.04), teacher=('Kore', 1, 1.05), devi=('Aoede', 1.05, 1), guard=('Fenrir', 1, 1.08), cook=('Umbriel', 1.05, 1.08), spirit=('Algieba', .86, 1), lion=('Algenib', .84, 1.02), donkey=('Umbriel', 1.18, 1.05), parrot=('Leda', 1.36, 1.1), crow=('Algenib', 1.3, 1.1), dog=('Fenrir', 1.18, 1.05), cow=('Autonoe', .95, 1), monkey=('Puck', 1.4, 1.1), owl=('Charon', 1.06, 1), cat=('Aoede', 1.25, 1.05), elephant=('Algieba', .85, 1))
+V = dict(n=('Sulafat', 1, 1.06), ammamma=('Sulafat', 1, 1.04), amma=('Kore', 1.06, 1.06), chunnu=('Puck', 1.2, 1.06), munnu=('Achird', 1.32, 1.06), chinni=('Leda', 1.16, 1.06), ramu=('Puck', 1.3, 1.08), nanna=('Orus', 1, 1.05), trader=('Algenib', 1.04, 1.08), thief=('Fenrir', .96, 1.08), sage=('Charon', .92, 1), king=('Orus', .9, 1.04), thatha=('Charon', 1, 1.05), poor=('Iapetus', 1.02, 1.04), teacher=('Kore', 1, 1.05), devi=('Aoede', 1.05, 1), guard=('Fenrir', 1, 1.08), cook=('Umbriel', 1.05, 1.08), spirit=('Algieba', .86, 1), tree=('Algieba', .92, 1), lion=('Algenib', .84, 1.02), donkey=('Umbriel', 1.18, 1.05), parrot=('Leda', 1.36, 1.1), crow=('Algenib', 1.3, 1.1), dog=('Fenrir', 1.18, 1.05), cow=('Autonoe', .95, 1), monkey=('Puck', 1.4, 1.1), owl=('Charon', 1.06, 1), cat=('Aoede', 1.25, 1.05), elephant=('Algieba', .85, 1))
+V['ammamma'] = V['n']
 norm = lambda s: re.sub(r'[\W_]+', '', s.lower())
 sim = lambda a, b: difflib.SequenceMatcher(None, norm(a), norm(b), autojunk=False).ratio()
 def post(model, body, t=150):
@@ -92,7 +93,7 @@ def story(slug):
         o = l[2] if len(l) > 2 else {}
         if l[0] in ('title', 'end') or not l[1]: continue
         t = o.get('say', l[1])
-        k = build.kind(S, l); lid = build.vkey(S, l)
+        k = build.kind(S, l); lid = build.vkey(S, l); k = 'n' if k == 'ammamma' else k
         if (d / f'{lid}.ogg').exists() or any(q[0] == lid for q in G.get(k, [])): continue
         G.setdefault(k, []).append((lid, t))
     if not G: return slug + ' have all'

@@ -1,0 +1,64 @@
+@ cheppulu | మాయా చెప్పులు | The Magic Slippers | ఆగని చెప్పులు! | కష్టపడి సంపాదించిందే మనది!
+cast r ramu, x thief, w cow, c chunnu, m munnu, t teacher, y amma, gd guard, s sage, h hen, u duck, k king
+thumb set=village text="ఆగని చెప్పులు!" px=185 y=.88 t=.4 view=0,1.2,4.6>0,.95,0 || at x 0 .1 >f fall shock .35 ; r -1.6 .1 >f laugh laugh ; gd 1.5 0 <f cheer laugh || pr s1 shoes 0,.02,.55 s=1.8 glow=.7 || do fx sparkle s1
+# village mood=happy
+at x -2.6 .2 > dance shock ; h .6 .5 <f ; r -1 -.3 f laugh laugh
+pr s1 shoes 0,0,0 on=x:feet s=1.25 glow=.25
+x: ఆగండి చెప్పులూ! నన్ను ఎక్కడికి తీసుకెళ్తున్నారు? {s cam=w/c:x hold=.3 | x run 2.4,.2 ~1.5 ; h jump .8 @.8 ; x run -1.2,.4 @1.6 ~1.5 ; x cry 1 ; fx bang x}
+title {cam=w}
+# field mood=sad
+at r -2.2 .3 >f idle sad ; c 1.0 .1 <f idle sad ; m 1.7 .2 <f idle sad
+n: రాముకి చెప్పులు లేవు. ఎర్రటి ఎండలో, మూడు మైళ్ళు నడిచి బడికి వెళ్తాడు. {cam=e/w | r walk -.4,.3 @.3 ~3}
+c: రామూ! కాళ్ళు కాలడం లేదా? {cam=m:c}
+r: కాలుతాయి. కానీ చదువు ఆపితే, ఇంకా ఎక్కువ బాధ! {s cam=c:r | r emo happy}
+# forest
+at r -1.8 .3 >f ; s 1.2 -.1 <f fall sad
+pr f bitter .6,0,.4 s=.8
+n: దారిలో ఒక సాధువు కాలికి, ముల్లు గుచ్చుకుని కూర్చున్నాడు. {cam=w | r walk -.1,.3 ~1.5}
+r: ఆగండి తాతా! నేను తీసేస్తా! నెమ్మదిగా... అయిపోయింది! {cam=m:r | r pose work ; r emo happy}
+# forest tod=magic mood=magic
+at r -.8 .2 >f shock shock ; s 1.0 .1 <f give happy
+pr s1 shoes .1,.7,.4 s=2 float=1 glow=1
+s: ఇవి మాయా చెప్పులు! నువ్వు చెప్పిన చోటికి, గాలిలా తీసుకెళ్తాయి! {s cam=w/p:s1,1.7 | fx sparkle s1}
+s: కానీ ఇవి, మంచి దారిలోనే నడుస్తాయి! {cam=c:s | s pose up ; s emo sly}
+# school mood=happy
+at t -1.0 -.5 >f point happy ; c .4 .3 f floor happy ; m 1.0 .4 f floor happy ; r 3.8 .2 <
+pr s1 shoes 0,0,0 on=r:feet s=1.05
+t: రాము ఇంకా రాలేదా? రోజూ దూరం నుంచి వస్తాడు పాపం. {cam=m:t}
+r: వచ్చేశా సార్! ఈ రోజు అందరికంటే ముందే! {s cam=w | r run 1.9,.2 ~.5 ; r pose cheer @.6 ; r emo laugh ; fx smoke 2.4,.2,.3 @.4 ; c emo shock @.6 ; m emo shock @.6}
+n: అప్పటి నుంచి, రాము పక్క ఊరికి మందులు, ఉత్తరాలు, క్షణంలో చేర్చేవాడు! {cam=W/w | r run -3.6,.7 ~1.3 ; r run 3.6,.5 @1.8 ~1.3 ; r run .6,.9 @3.4 ~.9 ; c pose cheer @1 ; m pose cheer @1}
+# village tod=evening mood=sneak
+at x -.3 .2 >f think sly
+x: ఆ చెప్పులు నా దగ్గరుంటే, ఏ భటుడూ నన్ను పట్టుకోలేడు! {s cam=c:x/m:x | x emo sly}
+# hut tod=insidenight mood=sneak
+at r 1.2 -.3 f sleep happy ; x -2.8 .3 >
+pr s1 shoes .3,.02,.5 s=1.6 glow=.5
+n: దొంగ రంగడు, రాత్రికి రాత్రే చెప్పులు కొట్టేశాడు! {s cam=w | r shut 1 ; fx zzz r ; x walk .0,.45 @.1 ~1.6 ; x pose lookdown @1.8 ; s1 on x:front @2.1 ; x emo laugh @2.1 ; x walk -3.2,.4 @2.4 ~1.4}
+# market tod=night mood=sneak
+at x -.8 .2 >f idle laugh
+pr q sack .4,0,.4 s=1.1 ; z chest 1.2,0,0
+x: చెప్పులూ! ఈ బంగారం మూటతో, నన్ను చాలా దూరం తీసుకెళ్ళండి! {s cam=w/m:x | x pose point ; q on x:front @50% ; x pose carry @50%}
+n: చెప్పులు నవ్వాయి. ఆ తర్వాత పరుగు మొదలైంది! {s cam=w | x emo shock @1.4 ; fx sparkle x @.6 ; x run 3.8,.3 @1.8 ~1.4}
+# village mood=happy
+at x -3.6 .3 > ; h .2 .6 <f ; u .9 .5 <f ; w 2.6 -.6 <f idle happy
+pr s1 shoes 0,0,0 on=x:feet s=1.25 glow=.25
+x: ఇటు కాదు! అటు! అయ్యో, బురద గుంట! {s cam=w | x run -.2,.4 ~1.1 ; h jump .7 @.8 ; u jump .7 @.9 ; x emo shock ; x run 1.6,.6 @1.2 ~.7 ; fx rainmud @1.7 ~2 ; x pose fall @1.9 ; fx shake .8 @1.9}
+x: ఆవు మీద నుంచి దూకకండి! అమ్మో! {s cam=w/c:x | x pose fly ; x fly 2.6,1.9,-.4 @.2 ~.6 ; x fly 3.9,0,-.2 @.9 ~.6 ; w emo shock}
+# sky mood=grand
+at x -2.6 .2 > fly scared .6
+pr s1 shoes 0,0,0 on=x:feet s=1.25 glow=.4
+x: కాళ్ళు నొప్పి! గాలిలో కూడా ఆగవా? బాబోయ్! {s cam=m:x | x cry 1 ; x fly 2.4,1.0,.2,0 ~3}
+# palace mood=grand
+at gd -1.2 .1 >f akimbo neutral ; k 0 -1.6 f sit neutral .3 ; x 3.9 .5 <
+pr s1 shoes 0,0,0 on=x:feet s=1.25 glow=.25
+n: చివరికి చెప్పులు, సరిగ్గా ఎక్కడ ఆగాయో తెలుసా? రాజుగారి కోట! {s cam=w hold=.4 | x run .1,.4 @.6 ~1.4 ; x pose fall @2 ; x emo scared @2 ; fx smoke .1,.3,.5 @2 ; fx shake .8 @2 ; gd pose shock @2 ; gd emo shock @2}
+gd: దొంగ తనంతట తానే వచ్చాడు! వెల్కమ్ రంగయ్యా! {s cam=c:gd/t:gd,x | gd pose laugh ; gd emo laugh}
+x: ఒప్పుకుంటున్నా! అన్నీ తిరిగి ఇచ్చేస్తా! ముందు ఈ చెప్పులు విప్పండి! {s cam=c:x | x cry 1 ; x pose pray ; x emo sad}
+# village mood=happy
+at x -.8 .1 >f idle sad ; r .4 .2 <f idle happy ; c 1.3 .3 <f ; m 1.95 .4 <f ; t -2 -.1 >f idle happy
+pr s1 shoes -.25,.02,.6 s=1.7 glow=.4
+x: రామూ, నీ చెప్పులు నీవే. నన్ను క్షమించు. {cam=m:x | x pose give}
+r: మామా! పరుగు బాగా నేర్చుకున్నావ్ కదా? మా ఊరి ఉత్తరాలు నువ్వే పంచు! {cam=m:r/c:x | r emo laugh ; r pose point ; x emo happy @70%}
+n: దొంగ రంగడు, ఇప్పుడు పోస్ట్‌మాన్ రంగయ్య! అందరికీ ఇష్టమైన మనిషి! {cam=w | x pose wave ; x emo laugh ; c pose cheer ; m pose cheer ; fx petals}
+m: మీకు మాయా చెప్పులు దొరికితే, ఎక్కడికి వెళ్తారు? {cam=c:m | m face f ; m pose point}
+end {cam=w | c pose cheer ; m pose cheer ; r pose cheer ; r emo laugh ; fx petals}

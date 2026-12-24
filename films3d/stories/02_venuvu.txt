@@ -1,0 +1,59 @@
+@ venuvu | మాయా వేణువు | The Magic Flute | ఊదితే అందరూ డాన్సే! | పని చేసినవాడికి కూలి ఇవ్వాల్సిందే!
+cast r ramu, g calf, v trader, s sage, c chunnu, m munnu, a amma, gd guard, w cow
+thumb set=village tod=day text="ఆగని డాన్స్!" px=205 y=.86 t=1.5 view=0,1.25,4.6>0,.98,0 || at v 0 .1 f dance shock ; r -1.35 .2 >f flute happy ; g 1.45 -.1 <f || pr f flute -1.2,.8,.4 on=r || do fx notes 0,1.2,.4
+# village mood=happy
+at r -1.6 .2 >f flute happy ; v .2 .1 f dance shock ; gd 1.4 .1 <f dance shock
+pr f flute 0,1,0 on=r
+v: ఆపు రా ఆపు! నా కాళ్ళు నా మాట వినడం లేదు! {s cam=w/m:v hold=.4 | fx notes r ; v emo shock ; v cry 1 @50%}
+title {cam=w}
+# field
+at r -.6 .2 >f work sad ; g -2 -.1 >f ; v 1.9 .1 <f akimbo sly
+n: రాము చాలా పేదవాడు. పుల్లయ్య పొలంలో రోజంతా పని చేస్తాడు. {cam=e/w}
+r: అయ్యా! నెల రోజులు పని చేశాను. నా కూలి ఇవ్వండి. {cam=m:r | r pose give ; v walk 1.1,.1 ~.8}
+v: కూలీనా? నీకు అన్నం పెట్టాను కదా! అదే నీ కూలి! {cam=c:v/m:v | v pose angry ; v emo angry}
+r: అమ్మకి జ్వరం అయ్యా. మందులు కొనాలి! {cam=c:r | r cry 1 ; r pose pray}
+v: అయితే నీ దూడని కూడా నేనే తీసుకుంటా! నీ అప్పు ఇంకా ఉంది! {cam=t:r,v/m:v | v emo sly ; v pose point ; r emo shock ; r pose shock}
+n: పాపం రాము! ప్రాణంలా పెంచుకున్న దూడని కూడా లాక్కున్నాడు. {cam=w | v walk -1.4,-.1 ~1.2 ; v pose pull @1.3 ; g slide .9,-.2 @1.4 ~1.8 ; v slide 1.9,-.2 @1.4 ~1.8 ; r pose cry ; r emo sad ; r cry 1}
+# forest mood=sad
+at r -.7 .2 >f cry sad ; s 3.4 .1 <
+pr l plate -.2,0,.6 s=1.1
+n: ఏడుస్తూ అడవిలోకి వెళ్ళిన రాముకి, ఒక ముసలి సాధువు ఎదురయ్యాడు. {cam=w | r cry 1 ; s walk 1.0,.1 @.2 ~3}
+s: బాబూ, మూడు రోజులుగా ఏమీ తినలేదు. {cam=m:s | s emo sad ; s pose pray ; r cry 0}
+r: నా దగ్గర ఈ ఒక్క ముద్దే ఉంది తాతా. మీరే తినండి! {cam=c:r/t:r,s | r emo happy ; r pose give ; l to .3,.75,.5 @.6 ~.6 ; l to .75,.8,.4 @50% ~.5}
+s: నీ కడుపు ఖాళీ అయినా, నీ మనసు నిండుగా ఉంది! {cam=c:s | l hide ; s emo happy ; s pose up}
+# forest tod=magic mood=magic
+at r -.75 .2 >f shock shock ; s .95 .1 <f give happy
+pr f flute .15,1.1,.4 glow=1 float=1 s=1.2
+s: ఇదిగో మాయా వేణువు! నువ్వు ఊదితే ఎవరైనా డాన్స్ చెయ్యాల్సిందే! {s cam=w/p:f,1.3 | fx sparkle f ; f to -.35,1.0,.4 @60% ~.8 ; r pose give @60% ; r emo laugh @60%}
+s: కానీ గుర్తుంచుకో! ఇది న్యాయం కోసమే పలుకుతుంది! {cam=c:s | s pose up ; s emo neutral}
+# village mood=happy
+at r -1.5 .1 >f flute happy ; c -.3 .2 f idle happy ; m .5 .35 f idle happy ; gd 1.6 0 <f idle neutral
+pr f flute 0,1,0 on=r
+r: ఒకసారి ఊది చూస్తా! {cam=m:r | fx notes r}
+c: అరే! నా కాళ్ళు అవే ఆడుతున్నాయి! భలే భలే! {cam=w | c pose dance ; m pose dance @.2 ; gd pose dance @.5 ; c emo laugh ; m emo laugh ; gd emo shock ; fx notes r}
+m: అన్నా! నేను కూడా ఆగలేకపోతున్నా! హహహ! {cam=m:m/w | fx notes c}
+# village mood=grand
+at v .6 0 <f akimbo sly ; r -1.6 .2 >f ; g 2.2 -.3 <f ; gd 3 .1 <f
+pr f flute 0,1,0 on=r
+r: అయ్యా! నా కూలి, నా దూడ, తిరిగి ఇవ్వండి! {cam=m:r | r emo angry ; r pose point}
+v: హహహ! ఇవ్వను పో! ఏం చేస్తావ్ రా? {s cam=c:v | v emo laugh ; v pose laugh}
+r: నేనేం చెయ్యను మామా! నువ్వే చేస్తావ్, డాన్స్! {s cam=c:r | r emo sly ; r pose flute @50%}
+v: ఓరి దేవుడో! ఏమిటిది? కాళ్ళు ఆగడం లేదు! {s cam=w/m:v | v pose dance ; v emo shock ; fx notes v ; v slide .2,.2 ~.5}
+v: భటుడా! వాడిని పట్టుకో! {s cam=w | v pose dance ; v face gd ; gd run 1.5,.2 @.3 ~.6 ; gd pose dance @1 ; gd emo shock @1 ; fx notes gd @.9}
+gd: అయ్యా! నేను కూడా ఆడుతున్నానయ్యా! {s cam=t:v,gd | gd cry 1 ; v cry 1}
+n: చెట్టు చుట్టూ, బావి చుట్టూ, ఊరంతా తిరిగి ఒకటే డాన్స్! {cam=W/w | v spin 2 ~1.6 ; gd spin -2 @.4 ~1.6 ; v slide 1.2,.6 ~1.2 ; gd slide .2,-.2 ~1.2 ; v slide -.4,.1 @1.6 ~1.4 ; fx notes v}
+v: అమ్మో నా నడుము! నా పొట్ట! ఇక చాలు రా బాబూ! {s cam=c:v/m:v | v pose dance ; v emo sad ; v cry 1}
+r: ముందు నా కూలి ఇస్తావా? {s cam=m:r | r emo sly ; r pose akimbo ; f hide ; v pose scared @.2}
+v: ఇస్తా! కూలి ఇస్తా! దూడ ఇస్తా! అందరి కూలీ ఇస్తా! {s cam=m:v/w | v pose bow ; v emo scared ; g walk -.7,.3 @.8 ~1.6}
+# hut mood=happy
+at r -.5 .2 >f ; a .7 .1 <f ; s 2.1 -.4 <f ; g -1.8 .1 >f
+pr k sack 0,0,.7 s=.7
+r: అమ్మా! మందులు, బియ్యం, మన దూడ, అన్నీ వచ్చేశాయి! {cam=t:r,a | r pose cheer ; r emo laugh ; a emo happy ; a pose shock}
+a: నా బంగారు కొండ! నీ మంచితనమే నీకు దారి చూపించింది. {cam=c:a/w | a pose give ; a emo happy ; fx hearts a}
+# village
+at c -.95 .3 f ; m -.2 .5 f ; r .7 .3 f flute happy ; v 2 0 <f ; g -2.1 0 >f
+pr f flute 0,1,0 on=r
+c: పుల్లయ్య మామా! ఇంకోసారి డాన్స్ చేస్తావా? {cam=t:c,m | c pose laugh ; c emo laugh}
+v: వద్దు బాబూ వద్దు! ముందే కూలి ఇచ్చేస్తున్నా! {cam=m:v | v pose scared ; v emo scared}
+m: మీరు కూడా ఇప్పుడే లేచి డాన్స్ చెయ్యండి! {cam=t:c,m | m pose point ; m emo laugh ; c pose dance @50% ; m pose dance @80%}
+end {cam=w | c pose dance ; m pose dance ; v pose dance ; v emo happy ; fx notes r ; fx petals}

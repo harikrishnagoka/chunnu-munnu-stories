@@ -1,0 +1,60 @@
+@ addam | మాయా అద్దం | The Magic Mirror | మనసు చూపించే అద్దం! | అందం ముఖంలో కాదు, మనసులో ఉంటుంది!
+cast k chinni, v trader, y amma, d devi, c chunnu, m munnu, a ammamma, dk donkey, p poor
+thumb set=forest tod=magic text="అద్దంలో గాడిద!" px=185 y=.87 t=1.4 view=0,1.2,4.5>0,.92,0 || at v -1.05 .1 >f shock shock ; dk .95 .3 f idle neutral .72 || pr r mirror .95,-.1,.05 s=2.7 glow=.4 || do dk size .85 ; fx sparkle r
+# forest tod=magic mood=magic
+at v -.9 .2 >f shock shock ; dk .35 .3 f idle neutral .8
+pr r mirror .35,0,.1 s=2.2 glow=.5 big=1.8
+v: అయ్యో! అద్దంలో గాడిద కనిపిస్తుందేంటి? {s cam=w/c:v hold=.3 | dk size .62 ~0 ; fx bang v ; fx sparkle r ; v pose cry @70%}
+title {cam=p:r,2.2}
+# school
+at k -.2 .2 f idle sad ; c -1.6 0 >f laugh laugh ; m 1.3 0 <f idle sad
+n: చిన్ని చాలా మంచి పిల్ల. కానీ తనకి ఒకటే దిగులు. {cam=e/m:k}
+k: నాకు మంచి బట్టలు లేవు. నేను అందంగా లేను. {s cam=c:k | k emo sad ; k cry 1 ; k pose lookdown ; c pose idle ; c emo sad}
+m: అదేం మాట చిన్నీ! నువ్వు మా మంచి ఫ్రెండ్‌వి! {cam=m:m/t:k,m | m walk .75,.2 ~.5 ; m pose give @.6}
+# forest
+at k -1.8 .2 >f ; p 1.3 .1 <f sit sad .05
+pr f firewood .4,0,.5 ; w stone 1.3,-.1,-.05
+n: అడవి దారిలో ఒక ముసలి తాత, మోపు ఎత్తలేక కూర్చున్నాడు. {cam=w | k walk -.55,.2 ~1.4}
+k: తాతా! నేను మోస్తాను. మీ ఇల్లు ఎక్కడ? {cam=m:k | k emo happy ; k pose carry @.8 ; f on k:front @.8}
+p: నీ చేతులకి ముళ్ళు గుచ్చుకుంటాయి తల్లీ! {cam=m:p | p emo sad ; p pose idle}
+k: పర్లేదు తాతా! మీరు నవ్వితే నాకు నొప్పి తెలియదు! {cam=c:k/t:k,p | k emo laugh ; p emo happy}
+# forest tod=magic mood=magic
+at k -1.0 .2 >f shock shock ; d 1.3 0 <f give happy .15
+pr r mirror .2,0,.1 s=1.9 hide
+n: ఒక్కసారిగా వెలుగు! ఆ తాత, వనదేవతగా మారిపోయాడు! {s cam=w | fx flash ; fx burst d ; fx petals ; r show @1 ; r glow .7 @1}
+d: ఇది మనసు చూపించే అద్దం. ముఖం కాదు, నిజం చూపిస్తుంది! {s cam=c:d/p:r,2 | d pose up}
+k: నేనా? అద్దంలో మెరిసిపోతున్న రాణి నేనేనా? {s cam=t:k,d look=r | k emo shock ; k walk -.6,.35 ~.5 ; fx sparkle r}
+d: అది నీ మనసు తల్లీ! బంగారం లాంటి మనసు! {s cam=c:k/m:d | k emo laugh ; k pose cheer @40% ; fx hearts k ; d emo happy}
+# market
+at k -1.1 .3 >f idle happy ; c -1.9 .1 >f ; m -.4 .5 >f ; v 1.5 .1 <f akimbo sly ; y 2.6 -.3 <f
+pr r mirror -.7,.6,.5 on=k s=.8
+c: చిన్నీ! ఊరంతా నీ అద్దం గురించే మాట్లాడుతున్నారు! {cam=m:c/w | c pose cheer ; c emo laugh}
+v: ఆ అద్దం నాకివ్వు! ఊళ్ళో నాకంటే అందగాడు ఎవరున్నారు? {s cam=c:v/m:v | v pose akimbo ; v emo sly}
+k: మామా, ఇది ముఖం చూపించదు. వద్దు, బాధపడతారు! {cam=m:k | k emo scared}
+v: నోర్ముయ్! నా మీసం చూస్తే, అద్దమే సిగ్గుపడుతుంది! {s cam=c:v | v pose laugh ; v emo laugh}
+# hut tod=insidenight mood=sneak
+at v -1.0 .2 >f akimbo happy ; dk .4 .3 f idle neutral .8
+pr r mirror .4,0,.1 s=2.2 big=1.8
+v: అద్దమా అద్దమా! అందగాడు ఎవరో చెప్పు! {s cam=w | dk size .62 ~0 ; dk hide ; v pose dance}
+n: అద్దం మెరిసింది. పుల్లయ్య ముఖం మారింది. పొడుగు చెవులు! పెద్ద పళ్ళు! {s cam=p:r,2/w hold=.4 | r glow 1 ; fx sparkle r ; dk show @45% ; v pose shock @50% ; v emo shock @50% ; fx flash @45%}
+v: గా! గా! అయ్యో, నేను గాడిదలా ఉన్నానా? {s cam=c:v | v cry 1 ; v pose cry ; v emo sad}
+v: ఇంకో అద్దం! ఇంకో అద్దం తీసుకురండి! {cam=w | v pose angry ; v emo angry ; v cry 0 ; v walk -1.6,.3 ~.5}
+n: ఎటు చూసినా గాడిదే! ఎందుకంటే మాయ అద్దంలో కాదు, అతని గర్వంలో ఉంది. {cam=v/m:dk | v pose scared ; v emo scared ; v spin 1 ~1.2}
+# village mood=sad
+at v 1.0 .2 <f cry sad ; k -.6 .2 >f ; m -1.4 .4 >f ; a -2.2 0 >f
+pr r mirror 0,.6,.4 on=k s=.8
+v: చిన్నీ! నన్ను మళ్ళీ మనిషిని చెయ్యమ్మా! {cam=m:v | v cry 1 ; v pose pray}
+k: మామా! ఒక్క మంచి పని చెయ్యండి. అద్దం మారుతుంది! {cam=m:k/t:k,v | k pose point ; k emo happy ; v cry 0}
+# village mood=happy
+at v -.4 .2 >f carry happy ; p .75 .1 <f give happy ; k 1.7 .3 <f ; c -1.7 .1 >f ; m 2.4 .1 <f
+pr s sack 0,1,0 on=v:front s=.8
+v: తాతా! ఈ బియ్యం తీసుకోండి. డబ్బులు వద్దు! {cam=t:v,p | s to .3,.7,.4 @.8 ~.6 ; v pose give @.8 ; p emo laugh}
+p: నూరేళ్ళు చల్లగా ఉండు నాయనా! {cam=c:p | p pose pray ; fx hearts p ; s hide}
+# village
+at v 0 .15 f shock happy ; k -1.1 .3 >f ; c 1.2 .3 <f ; m 1.95 .45 <f ; a -2.0 0 >f idle happy
+pr r mirror .55,0,-.1 s=1.8
+v: చూడండి! చెవులు పోయాయి! పళ్ళు పోయాయి! నేను మనిషినే! {s cam=w/c:v | v emo laugh ; v pose cheer ; fx sparkle r ; c pose laugh ; c emo laugh}
+a: మంచి మాట, మంచి మనసు! అదే అసలైన అందం రా పిల్లలూ! {cam=m:a | a emo happy ; v pose idle}
+k: నేను ఇప్పుడు నన్ను నేనే ఇష్టపడుతున్నా! {cam=c:k | k emo laugh ; k pose dance ; k face f}
+c: మరి ఆ అద్దంలో, మీరు ఎలా కనిపిస్తారు? {cam=m:c | c face f ; c pose point ; c emo happy}
+end {cam=w | k pose cheer ; m pose cheer ; c pose cheer ; v pose cheer ; fx petals}
