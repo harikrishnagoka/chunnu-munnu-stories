@@ -31,18 +31,14 @@ def tts(voice, text):
 def safe(slug, k, L):
     try: return one(slug, k, L)
     except Exception as e: return f'{slug} {k} ERROR {e!r}'[:220]
-def hear(files, script):
-    """transcribe many clips with one request"""
-    parts = [{'text': f'There are {len(files)} short Telugu audio clips, numbered in order. Transcribe exactly what is spoken in each clip, in Telugu script. Answer only a JSON array of {len(files)} strings.'}]
-    for i, f in enumerate(files): parts += [{'text': f'Clip {i + 1}:'}, {'inlineData': {'mimeType': 'audio/wav', 'data': base64.b64encode(f).decode()}}]
+def hear1(f, models=None):
     last = ''
-    for model in HEAR * 2:
-        try:
-            t = post(model, {'contents': [{'parts': parts}], 'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}})[-1]['text']; j = json.loads(t)
-            if len(j) == len(files): return [str(x) for x in j]
-            last = f'{len(j)} answers for {len(files)}'
-        except Exception as e: last = repr(e)[:160]; time.sleep(6)
+    for n, model in enumerate(models or HEAR * 3):
+        try: return ''.join(x.get('text', '') for x in post(model, {'contents': [{'parts': [{'text': 'Transcribe exactly the Telugu speech in this short clip, in Telugu script. Output only the words that are spoken, nothing else. If there is no speech output -'}, {'inlineData': {'mimeType': 'audio/wav', 'data': base64.b64encode(f).decode()}}]}], 'generationConfig': {'temperature': 0}}, 60)).strip()
+        except Exception as e: last = repr(e)[:160]; time.sleep(3 + 4 * n)
     raise RuntimeError('hear ' + last)
+def hear(files):
+    with ThreadPoolExecutor(6) as ex: return list(ex.map(hear1, files))
 def wav(pcm, rate):
     b = io.BytesIO(); 
     with wave.open(b, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
@@ -57,35 +53,55 @@ def pieces(pcm, rate, d=.28):
         elif s is not None and (i - q) * .01 >= d: out.append((s, q + 1)); s = None
     if s is not None: out.append((s, q + 1))
     out = [(x, y) for x, y in out if y - x > 7]; L = len(a); return [(max(0, x * n - int(.06 * rate)), min(L, y * n + int(.12 * rate))) for x, y in out]
+def align(tf, P, pcm, rate, L):
+    n, m = len(P), len(L)
+    if tf.exists(): T = json.loads(tf.read_text(encoding='utf-8'))
+    else: T = hear([wav(pcm[a * 2:b * 2], rate) for a, b in P]); tf.write_text(json.dumps(T, ensure_ascii=False), encoding='utf-8')
+    # best cut: line k takes pieces i..j, up to 3 stray pieces (repeats, noises) may be dropped between lines
+    B = {0: (0, [])}
+    for k in range(m):
+        nb = {}
+        for e, (v, path) in B.items():
+            for i in range(e, min(n, e + 4)):
+                for j in range(i + 1, min(n, i + 14) + 1):
+                    w = v + sim(L[k][1], ' '.join(T[i:j])) - .12 * (i - e)
+                    if j not in nb or w > nb[j][0]: nb[j] = (w, path + [(i, j)])
+        B = nb
+    if not B: return 'no alignment'
+    path = max(((v - .12 * (n - e), p) for e, (v, p) in B.items()), key=lambda x: x[0])[1]; R = [round(sim(L[k][1], ' '.join(T[path[k][0]:path[k][1]])), 2) for k in range(m)]
+    for k in range(m):
+        if R[k] < .8:
+            c = wav(pcm[P[path[k][0]][0] * 2:P[path[k][1] - 1][1] * 2], rate)
+            for q in HEAR:
+                try: g = hear1(c, [q])
+                except Exception: continue
+                if sim(L[k][1], g) > R[k]: R[k] = round(sim(L[k][1], g), 2)
+    if min(R) < .7: return f'bad {[(R[k], L[k][1][:40], " ".join(T[path[k][0]:path[k][1]])[:60]) for k in range(m) if R[k] < .7]}'
+    return path, R, T
 def one(slug, kind, L):
     """L = [(line id, text)] all of one voice"""
     voice, pitch, speed = V[kind]; d = H / 'voice' / slug; raw = H / 'work' / 'voice' / slug; raw.mkdir(parents=True, exist_ok=True); d.mkdir(parents=True, exist_ok=True); err = ''
-    for att in range(3):
+    for att in range(int(os.environ.get('TRIES', '2'))):
         f = raw / f'{kind}_{att}.wav'
         if f.exists():
             with wave.open(str(f)) as w: rate, pcm, model = w.getframerate(), w.readframes(w.getnframes()), (raw / f'{kind}_{att}.txt').read_text()
         else:
             rate, pcm, model = tts(voice, '\n\n'.join(t for _, t in L)) if att < 2 or len(L) > 6 else tts(voice, ' ... \n\n'.join(t for _, t in L)); f.write_bytes(wav(pcm, rate)); (raw / f'{kind}_{att}.txt').write_text(model)
-        P = pieces(pcm, rate); n, m = len(P), len(L)
-        if n < m: P = pieces(pcm, rate, .16); n = len(P)
-        if n < m: err = f'{n} pieces for {m} lines'; continue
-        T = hear([wav(pcm[a * 2:b * 2], rate) for a, b in P], ''); B = {0: (0, [0])}
-        for k in range(m):
-            nb = {}
-            for i, (v, path) in B.items():
-                for j in range(i + 1, min(n - (m - k - 1), i + 12) + 1):
-                    w = v + sim(L[k][1], ' '.join(T[i:j]))
-                    if j not in nb or w > nb[j][0]: nb[j] = (w, path + [j])
-            B = nb
-        if n not in B: err = 'no alignment'; continue
-        path = B[n][1]; R = [round(sim(L[k][1], ' '.join(T[path[k]:path[k + 1]])), 2) for k in range(m)]
-        if min(R) < .6: err = f'bad {[(L[k][0], R[k], " ".join(T[path[k]:path[k + 1]])[:60]) for k in range(m) if R[k] < .6]}'; continue
+        got = None
+        for d0 in (.28, .17, .11):
+            P = pieces(pcm, rate, d0); n, m = len(P), len(L)
+            if n < m: err = f'{n} pieces for {m} lines'; continue
+            r = align(raw / f'{kind}_{att}_{n}.json', P, pcm, rate, L)
+            if isinstance(r, str): err = r; print('  finer', slug, kind, att, d0, err[:200], flush=True); continue
+            got = r; break
+        if not got: continue
+        path, R, T = got
         for k, (lid, t) in enumerate(L):
-            a, b = P[path[k]][0], P[path[k + 1] - 1][1]; fl = f'asetrate={int(rate * pitch)},aresample=48000,atempo={speed / pitch:.4f}' if pitch != 1 else f'aresample=48000,atempo={speed}'
+            a, b = P[path[k][0]][0], P[path[k][1] - 1][1]; fl = f'asetrate={int(rate * pitch)},aresample=48000,atempo={speed / pitch:.4f}' if pitch != 1 else f'aresample=48000,atempo={speed}'
             # shorten pauses inside a line, level the line
             fl += ',silenceremove=stop_periods=-1:stop_duration=0.42:stop_threshold=-42dB:stop_silence=0.3,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.01'
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(rate), '-ac', '1', '-i', '-', '-af', fl, '-c:a', 'libopus', '-b:a', '64k', str(d / f'{lid}.ogg')], input=pcm[a * 2:b * 2], check=True)
-        return [dict(id=lid, want=t, got=' '.join(T[path[k]:path[k + 1]]), score=R[k], voice=voice, model=model) for k, (lid, t) in enumerate(L)]
+        return [dict(id=lid, want=t, got=' '.join(T[path[k][0]:path[k][1]]), score=R[k], voice=voice, model=model) for k, (lid, t) in enumerate(L)]
     return f'{slug} {kind} FAILED {err}'
 def story(slug):
     S = build.load(slug); G = {}; d = H / 'voice' / slug; c = d / 'check.json'; old = {x['id']: x for x in json.loads(c.read_text(encoding='utf-8'))} if c.exists() else {}
