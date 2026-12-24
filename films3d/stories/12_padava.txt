@@ -24,7 +24,7 @@ at c -.95 -.75 >f stir neutral .35 ; h -.2 -.75 >f stir neutral .35 ; k 2.2 -.6 
 pr b boat -.5,-.12,-.7 s=1 ; w1 stone 2.4,-.1,-.7 s=1.6
 k: చున్నూ! మమ్మల్ని కాపాడండి! నీళ్ళు పెరుగుతున్నాయి! {s cam=c:k/w | k cry 1 ; fx shake .5}
 n: చున్ను భయపడలేదు. అలల్లోనే పడవ నడిపాడు. {cam=w | b to -.1,-.12,-.7 ~2 ; c slide -.55,-.75 ~2 ; h slide .2,-.75 ~2}
-c: చెయ్యి ఇవ్వు చిన్నీ! పట్టుకున్నా! {s cam=t:c,k | c pose give ; k pose give ; k cry 0 ; k fly .8,.35,-.7 @.8 ~.8 ; k emo happy @1.6}
+c: చిన్నీ! నీ చెయ్యి ఇవ్వు! పట్టుకున్నా! {s cam=t:c,k | c pose give ; k pose give ; k cry 0 ; k fly .8,.35,-.7 @.8 ~.8 ; k emo happy @1.6}
 # river tod=rain mood=night
 at c -.95 -.75 >f idle shock .35 ; h -.35 -.75 >f idle shock .35 ; k .25 -.7 f idle shock .35 ; g .85 -.75 f idle happy .35
 pr b boat 0,-.12,-.7 s=1.15 big=1.6
