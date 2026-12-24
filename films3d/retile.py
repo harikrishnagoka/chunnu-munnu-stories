@@ -18,7 +18,9 @@ for s in slugs:
     L = cells(s, 'long'); c = 7; w, h = 290, 163; S = Image.new('RGB', (c * (w + 3), math.ceil(len(L) / c) * (h + 3)), 'white')
     for i, q in enumerate(L): S.paste(q.resize((w, h), Image.LANCZOS), (i % c * (w + 3), i // c * (h + 3)))
     S.save(o / f'{s}-L.jpg', quality=85)
-    P = cells(s, 'short'); c = 13; w, h = 155, 275; S = Image.new('RGB', (c * (w + 3), math.ceil(len(P) / c) * (h + 3)), 'white')
+    P = cells(s, 'short')
+    if not P: print(s, len(L)); continue
+    c = 13; w, h = 155, 275; S = Image.new('RGB', (c * (w + 3), math.ceil(len(P) / c) * (h + 3)), 'white')
     for i, q in enumerate(P): S.paste(q.resize((w, h), Image.LANCZOS), (i % c * (w + 3), i // c * (h + 3)))
     S.save(o / f'{s}-P.jpg', quality=85); print(s, len(L), len(P))
 T = sorted(D.glob('*-thumb.jpg')); c = 4; w, h = 480, 270; S = Image.new('RGB', (c * (w + 4), math.ceil(len(T) / c) * (h + 4)), 'white')

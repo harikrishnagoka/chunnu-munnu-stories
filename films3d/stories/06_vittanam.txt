@@ -1,6 +1,6 @@
 @ vittanam | మాయా విత్తనం | The Magic Seed | అబద్ధం చెప్తే ఎండిపోతుంది! | నిజం చెప్పడమే అసలైన ధైర్యం!
 cast m munnu, c chunnu, a ammamma, s sage, k chinni, d dog, r ramu
-thumb set=village tod=day text="అబద్ధం చెప్తే?" px=190 y=.87 t=1 view=0,1.2,4.3>0,.95,0 || at m -.85 .15 >f shock shock ; a .95 0 <f akimbo angry || pr g bitter .1,.42,.4 s=1.2 ; p seedpot .1,0,.35 s=1.5
+thumb set=village tod=day text="అబద్ధం చెప్తే?" px=180 y=.905 t=1 view=0,1.35,4.5>0,.68,0 || at m -.85 .15 >f shock shock ; a .95 0 <f akimbo angry || pr g bitter .1,.42,.4 s=1.2 ; p seedpot .1,0,.35 s=1.5
 # village mood=sneak
 at m -.5 .2 >f scared scared ; a 1.2 0 <f akimbo angry
 pr p plant .35,0,.4 s=1.5

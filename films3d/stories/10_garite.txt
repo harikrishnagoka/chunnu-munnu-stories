@@ -1,6 +1,6 @@
 @ garite | మాయా గరిటె | The Magic Ladle | పాయసం వరద! | థాంక్స్ చెప్పడం మర్చిపోవద్దు!
 cast k cook, y amma, r ramu, c chunnu, m munnu, s sage, a ammamma, o king, p poor, d dog
-thumb set=market text="పాయసం వరద!" px=200 y=.87 t=1.5 view=0,1.3,4.6>0,1.0,0 || at k 0 -.2 f shock shock ; c -1.4 .3 >f laugh laugh ; m 1.4 .3 <f laugh laugh || pr t bigpot 0,0,.45 s=.42 glow=.5 ; g ladle .62,1.05,.4 s=1.1 ; u payasam 0,0,.75 s=1.5
+thumb set=market text="పాయసం వరద!" px=185 y=.905 t=1.5 view=0,1.45,4.9>0,.68,0 || at k 0 -.2 f shock shock ; c -1.4 .3 >f laugh laugh ; m 1.4 .3 <f laugh laugh || pr t bigpot 0,0,.45 s=.42 glow=.5 ; g ladle .62,1.05,.4 s=1.1 ; u payasam 0,0,.75 s=1.5
 # market mood=happy
 at k .2 -.2 f shock shock ; c -1.4 .4 >f shock shock ; d 1.5 .3 <f idle happy
 pr t bigpot .2,0,.45 s=.45 glow=.6 big=1.2 ; u payasam .2,0,.75 s=.9

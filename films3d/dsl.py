@@ -10,7 +10,7 @@ SETS = 'village forest river field market hut palace sky school'.split(); TODS =
 POSES = 'idle cheer cry point pointL up lookup lookdown wave hold carry give shock scared think angry akimbo pray bow sit floor sleep fall work stir laugh dance flute pull fly hang frozen'.split(); EMOS = 'happy laugh sad angry shock neutral sly scared'.split()
 CAST = 'chunnu munnu chinni ramu ammamma amma nanna trader thief sage king thatha poor teacher devi guard cook cow calf goat dog cat donkey elephant lion monkey parrot crow hen duck sparrow owl'.split()
 PROPS = 'pot bigpot coin coins sack lamp flute mirror seedpot plant seed chalk bell stand blanket quilt kite mango basket mangoes boat ladle key clock shoes laddus plate roti book chest ladder axe stick broom cot stove fire magictree goldtree treeface stone sunface moon grow bitter bundle firewood box goldchest silverchest oldbox payasam'.split()
-FACES = '> < f b >> << >f <f'.split(); CV = 'at hide show walk run slide fly pose emo face cry size freeze spin shut roll jump y'.split(); PV = 'at to on off hide show size glow float spin ry rz shake'.split(); FX = 'flash shake sparkle burst smoke coins mangoes hearts notes zzz bang ask petals leaves snow rainmud rainmango raincoins swirl rain'.split()
+FACES = '> < f b >> << >f <f'.split(); CV = 'at hide show walk run slide fly pose emo face cry size freeze spin shut roll jump y'.split(); PV = 'at to on off hide show size glow float spin ry rz shake'.split(); FX = 'flash shake sparkle burst smoke coins mangoes hearts notes zzz bang ask petals leaves snow rainmud rainmango raincoins swirl rain bees'.split()
 num = lambda s: float(s) if re.fullmatch(r'-?\d*\.?\d+', s) else s
 def arg(s): return tuple(num(x) for x in s.split(',')) if ',' in s else num(s)
 def acts(s):

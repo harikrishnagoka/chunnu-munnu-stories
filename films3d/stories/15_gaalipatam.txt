@@ -50,5 +50,5 @@ at c -1.0 .4 >f idle laugh ; m -.2 .5 f idle laugh ; k .7 .4 f idle laugh ; h 1.
 pr q1 kite -1.6,2.5,-1 s=.8 float=1 ; q2 kite 1.6,2.7,-1.4 s=.8 float=1 ; q3 kite .1,3,-2 s=.7 float=1 ; l1 laddus .3,0,1.0 s=1.2
 n: ఆ రోజు నుంచి ఆ ఊళ్ళో, అందరూ నూలు దారంతోనే గాలిపటాలు ఎగరేశారు! {cam=W/w | fx petals}
 b: థాంక్స్ చున్నూ! థాంక్స్ మున్నూ! సంక్రాంతి శుభాకాంక్షలు! {cam=c:b | b jump .3}
-c: గాజు దారం వాడమని, మీరు కూడా మాట ఇస్తారా? {cam=m:c | c face f ; c pose give}
+c: గాజు దారం ఎప్పుడూ వాడం అని, మీరు కూడా మాట ఇస్తారా? {cam=m:c | c face f ; c pose give}
 end {cam=w | c pose cheer ; m pose cheer ; k pose cheer ; h pose cheer ; fx petals}
