@@ -30,6 +30,10 @@ def main():
                 L = q['b1'] - q['b0']; ts += [q['b0'] + L * .3, q['b0'] + L * .8] if L > 2.6 else [q['b0'] + L * .6]
             for i, t in enumerate(ts): (o / f'{i:03d}.jpg').write_bytes(frame(pg, t))
             print(slug, mode, len(ts), 'stills', round((time.time() - t0) / len(ts), 2), 's each', 'ERRORS' if err else '', err[:4]); return
+        if cmd == 'shot':
+            q = float(os.environ.get('Q', '1')); b, pg, err = page(p, int(w * q), int(h * q), int(w * q), int(h * q)); pg.evaluate('([s,t])=>window.boot(s,t)', [D['story'], D['tl']]); o = Path(sys.argv[5]); o.mkdir(parents=True, exist_ok=True)
+            for t in sys.argv[4].split(','): (o / f'{slug}-{mode}-{float(t):06.2f}.jpg').write_bytes(frame(pg, float(t)))
+            print(err[:4]); return
         k, n = int(sys.argv[4]), int(sys.argv[5]); N = round(D['tl']['dur'] * 24); a, z = N * k // n, N * (k + 1) // n; b, pg, err = page(p, w, h, ow, oh); pg.evaluate('([s,t])=>window.boot(s,t)', [D['story'], D['tl']])
         f = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '24', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-r', '24', str(H / 'work' / slug / f'{mode}_{k:02d}.mp4')], stdin=subprocess.PIPE); t0 = time.time()
         for i in range(a, z): f.stdin.write(frame(pg, i / 24))

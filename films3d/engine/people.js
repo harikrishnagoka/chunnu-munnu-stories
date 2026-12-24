@@ -12,7 +12,7 @@ const FACE=headDeform(new THREE.SphereGeometry(1.012,40,20,Math.PI/2-.85,1.7,1.5
 // shell over the head that shows only where keep(angleFromFront,y) is true (hair, beard)
 function shell(r,edge,ripple=.02,drop=0,below=false){const g=new THREE.SphereGeometry(r,72,48);headDeform(g,r);const p=g.attributes.position;
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const a=Math.atan2(x,z),e=edge(a),d=below?e-y:y-e,k=ease(d/.12+.35);
-  const s=mix(.86,1+ripple*Math.sin(a*17+y*5)+ripple*.7*Math.sin(a*29-y*9),k);x*=s;z*=s;y*=mix(.93,1,k);if(below&&y<-.45)y=-.45+(y+.45)*(1+drop*k*Math.max(0,Math.cos(a)));p.setXYZ(i,x,y,z)}
+  const s=mix(.86,1+ripple*Math.sin(a*17+y*5)+ripple*.7*Math.sin(a*29-y*9),k);x*=s;z*=s;y*=mix(.8,1,k);if(below&&y<-.45)y=-.45+(y+.45)*(1+drop*k*Math.max(0,Math.cos(a)));p.setXYZ(i,x,y,z)}
  g.computeVertexNormals();return g}
 const BOYHAIR=shell(1.09,a=>{const f=Math.abs(a);return f<.95?.47-.06*Math.cos(a*3):mix(.45,-.42,ease((f-.95)/1.2))},.022);
 const OLDHAIR=shell(1.06,a=>{const f=Math.abs(a);return f<1?.5:mix(.5,-.35,ease((f-1)/1.1))},.008);
@@ -27,8 +27,8 @@ export function mouthTex(mood,o,lip){const k=mood+o+lip;if(MT[k])return MT[k];re
  const L=x-w,Rr=x+w;g.lineWidth=9;g.strokeStyle=lip;
  if(op<6){g.beginPath();g.moveTo(L,y-c*.35);if(mood==='sly')g.quadraticCurveTo(x+10,y+c*1.5,Rr,y-c*1.3);else g.quadraticCurveTo(x,y+c*1.6,Rr,y-c*.35);g.stroke();return}
  const top=()=>{g.moveTo(L,y-c*.35);if(mood==='shock')g.bezierCurveTo(L,y-op*.9,Rr,y-op*.9,Rr,y);else g.quadraticCurveTo(x,y+c*.55,Rr,y-c*.35)};
- g.beginPath();top();if(mood==='sad'||mood==='scared'||mood==='angry')g.bezierCurveTo(Rr,y+op,L,y+op,L,y-c*.35);else g.bezierCurveTo(Rr-4,y+op*1.5+c*.3,L+4,y+op*1.5+c*.3,L,y-c*.35);g.closePath();g.fillStyle='#5a1714';g.fill();
- g.save();g.clip();g.fillStyle='#fff';g.fillRect(L,y-c*.35-24,w*2,(mood==='shock'?-8:0)+24+c*.45+9);g.fillStyle='#e0685f';g.beginPath();g.ellipse(x,y+op*1.25+c*.2,w*.55,op*.5,0,0,7);g.fill();g.restore();g.stroke()})}
+ const path=()=>{top();if(mood==='sad'||mood==='scared'||mood==='angry')g.bezierCurveTo(Rr,y+op,L,y+op,L,y-c*.35);else g.bezierCurveTo(Rr-4,y+op*1.5+c*.3,L+4,y+op*1.5+c*.3,L,y-c*.35);g.closePath()};g.beginPath();path();g.fillStyle='#5a1714';g.fill();
+ g.save();g.clip();g.fillStyle='#fff';g.fillRect(L,y-c*.35-24,w*2,(mood==='shock'?-8:0)+24+c*.45+9);g.fillStyle='#e0685f';g.beginPath();g.ellipse(x,y+op*1.25+c*.2,w*.55,op*.5,0,0,7);g.fill();g.restore();g.beginPath();path();g.stroke()})}
 // ---- moods: brow angle, brow height, lid, iris size, eye size
 const MOOD={happy:[-.06,.03,-.95,1,1],laugh:[-.05,.07,-.9,1,1],sad:[-.42,.04,-.55,1,1],angry:[.5,-.08,-.42,.92,1],shock:[-.12,.15,-1.3,.72,1.18],neutral:[0,0,-.85,1,1],sly:[.26,-.03,-.2,1,1],scared:[-.46,.12,-1.2,.72,1.12]};
 function cloth(kind,c,c2){return ctex(512,256,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);g.textAlign='center';
@@ -66,7 +66,7 @@ export function person(type){const o=CAST[type],D=o.kid?KID:ADULT,g=new THREE.Gr
  if(!o.sleeve&&type==='sage')chest.add(mesh(new THREE.SphereGeometry(sw*.5,16,12),skin,sw*.42,T*.86,0,1,.7,.8));
  chest.add(mesh(cap(sw*.3,D.neck+.06),skin,0,T+.01,0));
  const arm=s=>{const S=new THREE.Group();S.position.set(s*sw*.92,T*.86,0);chest.add(S);S.add(mesh(cap(D.limb,D.aU),skin,0,-D.aU/2,0));if(o.sleeve){S.add(mesh(new THREE.CapsuleGeometry(D.limb*1.32,D.aU*.42,6,16),M(o.sleeve),0,-D.aU*.26,0))}
-  const E=new THREE.Group();E.position.y=-D.aU-.01;S.add(E);E.add(mesh(cap(D.limb*.92,D.aL),skin,0,-D.aL/2,0));const H=new THREE.Group();H.position.y=-D.aL-.04;E.add(H);H.add(mesh(SPH,skin,0,0,0,D.hand,D.hand*1.08,D.hand*.8));H.add(mesh(SPH,skin,-s*D.hand*.75,.012,D.hand*.45,D.hand*.36,D.hand*.55,D.hand*.36));
+  const E=new THREE.Group();E.position.y=-D.aU-.01;S.add(E);E.add(mesh(cap(D.limb*.92,D.aL),skin,0,-D.aL/2,0));const H=new THREE.Group();H.position.y=-D.aL-.04;E.add(H);H.add(mesh(SPH,skin,0,0,0,D.hand,D.hand*1.08,D.hand*.8));H.add(mesh(SPH,skin,-s*D.hand*.75,.012,D.hand*.45,D.hand*.36,D.hand*.55,D.hand*.36));for(let i=-1;i<2;i++)H.add(mesh(SPH,skin,i*D.hand*.55,-D.hand*(1-.08*Math.abs(i)),D.hand*.12,D.hand*.31,D.hand*.5,D.hand*.34));
   if(o.girl)for(let i=0;i<2;i++){const q=mesh(new THREE.TorusGeometry(D.limb*1.02,.011,8,20),M(i?'#d8382f':'#f3c747',{roughness:.3,metalness:.4}),0,-D.aL*.86+i*.026,0);q.rotation.x=Math.PI/2;E.add(q)}
   return{S,E,H}};
  const L=arm(-1),R=arm(1);
@@ -82,7 +82,7 @@ export function person(type){const o=CAST[type],D=o.kid?KID:ADULT,g=new THREE.Gr
  if(o.beads){const c=mesh(new THREE.TorusGeometry(sw*.56,.02,8,22),M('#6b3a1c'),0,T*.76,sw*.22);c.rotation.x=1.1;chest.add(c)}
  // head, in units of head radius
  const hr=D.head,neck=new THREE.Group();neck.position.y=T+D.neck;chest.add(neck);const head=new THREE.Group();head.position.y=hr*.92;head.scale.setScalar(hr);neck.add(head);
- head.add(mesh(HEAD,skin));const mm=new THREE.MeshStandardMaterial({transparent:true,roughness:.7,map:mouthTex('happy',0,'#6b2a20'),depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});const face=new THREE.Mesh(FACE,mm);face.receiveShadow=true;face.renderOrder=2;head.add(face);
+ head.add(mesh(HEAD,skin));const mm=new THREE.MeshStandardMaterial({transparent:true,roughness:.7,map:mouthTex('happy',0,'#6b2a20'),depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});const face=new THREE.Mesh(FACE,mm);face.receiveShadow=true;face.renderOrder=2;if(o.mous)face.rotation.x=.13;head.add(face);
  for(const s of[-1,1]){head.add(mesh(SPH,skin,s*1.03,-.06,-.02,.12,.23,.17));head.add(mesh(SPH,skinD,s*1.08,-.06,.04,.07,.14,.09));if(o.girl)head.add(mesh(LOW,M('#f3c747',{metalness:.6,roughness:.3}),s*1.08,-.32,.05,.055))}
  head.add(mesh(SPH,skin,0,-.15,1.0,o.old?.17:.135,.115,.13));
  const eyes=[],dark=M(o.old&&o.hc!=='#1d1310'?'#8d8a86':'#1b1210',{roughness:.6});
@@ -100,7 +100,7 @@ export function person(type){const o=CAST[type],D=o.kid?KID:ADULT,g=new THREE.Gr
  if(o.hair==='bald')for(const s of[-1,1])head.add(mesh(SPH,hm,s*.92,.02,-.4,.2,.36,.42));
  if(o.topknot)head.add(mesh(SPH,hm,0,1.2,-.1,.32,.36,.32));
  if(o.beard){head.add(mesh(BEARD(o.beard),M(o.beardc,{roughness:.9}),0,0,.0))}
- if(o.mous){const mm2=M(o.mous,{roughness:.7});for(const s of[-1,1]){const q=mesh(SPH,mm2,s*.19,-.3,.99,.23,.075,.08);q.rotation.set(0,s*.25,s*(o.curl?.28:-.22));head.add(q);if(o.curl){const c=mesh(new THREE.TorusGeometry(.085,.032,8,16,4.2),mm2,s*.42,-.17,.92);c.rotation.set(0,s*.4,s>0?-1.4:Math.PI+1.4-4.2);head.add(c)}}}
+ if(o.mous){const mm2=M(o.mous,{roughness:.7});for(const s of[-1,1]){const q=mesh(SPH,mm2,s*.19,-.28,.99,.23,.07,.08);q.rotation.set(0,s*.25,s*(o.curl?.28:-.22));head.add(q);if(o.curl){const c=mesh(SPH,mm2,s*.4,-.2,.93,.13,.05,.055);c.rotation.set(0,s*.4,s*.95);head.add(c)}}}
  if(o.glasses){const gm=M('#2a2320',{roughness:.35});for(const s of[-1,1])head.add(mesh(new THREE.TorusGeometry(.285,.024,8,30),gm,s*.36,.08,1.06));const br=mesh(cap(.022,.1),gm,0,.12,1.1);br.rotation.z=Math.PI/2;head.add(br)}
  if(o.bindi)head.add(mesh(LOW,M('#c8202c'),0,.42,.965,.062,.062,.03));if(o.tilak)for(let i=0;i<3;i++)head.add(mesh(LOW,M('#fff'),0,.42+i*.1,.955-i*.04,.24,.026,.03));
  if(o.hat==='turban'){const tm=M(o.hatc);head.add(mesh(SPH,tm,0,.72,-.06,1.04,.52,1.02));for(let i=0;i<4;i++){const q=mesh(new THREE.TorusGeometry(.92-.06*i,.17,10,36),tm,0,.52+i*.13,-.04);q.rotation.set(Math.PI/2+.12*(i%2?1:-1),.1*(i%2?1:-1),0);head.add(q)}head.add(mesh(SPH,M('#ffcf3a',{metalness:.6,roughness:.3}),0,.74,1.0,.12))}
@@ -114,11 +114,11 @@ export function person(type){const o=CAST[type],D=o.kid?KID:ADULT,g=new THREE.Gr
 const S=Math.sin,A=Math.abs;
 const POSE={
  idle:t=>({L:[.04,.13,-.18+.03*S(t*2)],R:[.04,.13,-.18+.03*S(t*2+1)],hd:[.02*S(t*1.3),0,.02*S(t*.9)]}),
- cheer:t=>({L:[-2.75,.3+.12*S(t*9),-.25],R:[-2.75,.3-.12*S(t*9),-.25],y:.13*A(S(t*6)),LL:[-.12,.25*A(S(t*6+1.5))],LR:[.02,.25*A(S(t*6+1.5))],hd:[-.12,0,.06*S(t*6)]}),
+ cheer:t=>({L:[-2.6,.95+.14*S(t*9),-.3],R:[-2.6,.95-.14*S(t*9),-.3],y:.13*A(S(t*6)),LL:[-.12,.25*A(S(t*6+1.5))],LR:[.02,.25*A(S(t*6+1.5))],hd:[-.12,0,.06*S(t*6)]}),
  cry:t=>({L:[-1.62,-.3,-2.05],R:[-1.62,-.3,-2.05],hd:[.3+.03*S(t*14),0,.06*S(t*3)],lean:.1+.012*S(t*14)}),
  point:t=>({L:[.05,.13,-.2],R:[-1.42+.03*S(t*5),.12,-.08],lean:.05}),
  pointL:t=>({R:[.05,.13,-.2],L:[-1.42+.03*S(t*5),.12,-.08],lean:.05}),
- up:t=>({L:[.05,.13,-.2],R:[-2.5+.03*S(t*5),.1,-.1],hd:[-.32,0,0]}),
+ up:t=>({L:[.05,.13,-.2],R:[-2.35+.03*S(t*5),.55,-.1],hd:[-.32,0,0]}),
  lookup:t=>({L:[.05,.16,-.2],R:[.05,.16,-.2],hd:[-.42,0,.03*S(t)]}),
  lookdown:t=>({L:[.05,.13,-.2],R:[.05,.13,-.2],hd:[.42,0,0],lean:.08}),
  wave:t=>({L:[.05,.13,-.2],R:[-.1,2.55+.05*S(t*8),-.3-.45*S(t*8)],hd:[0,0,.08]}),
@@ -161,7 +161,7 @@ export function posePerson(c,st){const t=st.freeze??(st.t+st.seed*3.7);let p=ful
  const m=MOOD[st.emo]||MOOD.neutral,bt=((t+st.seed*1.31)%3.4),shut=st.pose==='sleep'||st.shut||(st.freeze==null&&st.emo!=='shock'&&bt<.13)||(st.emo==='laugh'&&st.pose==='laugh');
  const gx=.05*S(Math.floor(t/1.7)*2.4)+clamp(st.gaze||0,-1,1)*.06,gy=.022*S(Math.floor(t/2.1)*3.1);
  for(const e of c.eyes){const v=!shut;e.wh.visible=e.I.visible=e.lid.visible=e.lash.visible=v;e.shut.visible=!v;if(st.emo==='laugh'){e.shut.rotation.z=Math.PI*.1;e.shut.position.y=-.05}else{e.shut.rotation.z=Math.PI*1.1;e.shut.position.y=.05}
-  e.E.scale.setScalar(m[4]);e.I.position.set(gx,gy,0);e.I.scale.set(m[3],m[3],1);e.lid.rotation.x=m[2];e.br.rotation.z=Math.PI/2-.575-e.s*m[0];e.br.position.y=.17+m[1]*1.1+st.talk*.012*S(t*5)}
+  e.E.scale.setScalar(m[4]);e.I.position.set(gx,gy,0);e.I.scale.set(m[3],m[3],1);e.lid.rotation.x=m[2];e.br.rotation.z=Math.PI/2-.575+e.s*m[0];e.br.position.y=.17+m[1]*1.1+st.talk*.012*S(t*5)}
  const o=st.talk<.06?0:st.talk<.3?1:st.talk<.62?2:3;const tx=mouthTex(st.emo,o,c.lip);if(c.face.map!==tx){c.face.map=tx}
  for(const q of c.tears){const u=(t*.75+q.i*.5+(q.s>0?.2:0))%1;q.t.visible=!!st.cry;q.t.position.set(q.s*(.5+.1*u),-.05-.85*u,.93-.18*u*u);q.t.scale.set(.065*(1-.3*u),.1,.055)}}
 // ---------------------------------------------------------------- animals

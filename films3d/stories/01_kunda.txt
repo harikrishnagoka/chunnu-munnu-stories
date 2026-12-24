@@ -1,0 +1,62 @@
+@ kunda | మాయా కుండ | The Magic Pot | ఒకటి వేస్తే రెండు! | అత్యాశ వద్దు! ఉన్నది పంచుకుందాం!
+cast c chunnu, m munnu, a ammamma, p poor, v trader, v2 trader, v3 trader, v4 trader, h thatha, k chinni
+thumb set=village tod=day text="ఒకటి వేస్తే రెండు!" px=175 y=.85 t=2.2 view=0,1.3,4.7>0,.98,0 || at v -1.12 .1 >f shock shock ; v2 1.12 .1 <f shock shock || pr pot bigpot 0,0,-.35 s=.72 glow=.5 || do fx coins 0,1.1,.2
+# hut mood=magic
+at m -.72 .1 >f
+pr pot pot 0,0,.1 s=1.5 ; g1 mango 0,.9,.25 on=m ; g2 mango 0,.5,.25 hide
+n: ఈ కుండలో ఒకటి వేస్తే, రెండు వస్తాయి! {s cam=w view=.5,1.25,3.6>-.15,.75,.2>.3,1.1,2.8>-.08,.74,.2 hold=.5 | m pose hold ; g1 to 0,.8,.1 @.9 ~.5 ^.35 ; g1 hide @1.45 ; pot glow 1 @1.3 ; fx burst 0,1.0,.3 @1.9 ; g1 at -.16,.82,.3 @1.95 ; g2 show @1.95 ; g1 to -.3,1.2,.35 @1.95 ~.5 ; g2 to .3,1.2,.35 @1.95 ~.5 ; m pose cheer @2.1 ; m emo laugh @2}
+title {cam=p:pot,1.9}
+# field
+at c -.5 .2 >f work happy ; m .85 .1 <f work happy ; h -2.1 -.2 >f akimbo happy
+pr pot pot .15,-.6,.3 s=1.5 hide
+n: ఒక రోజు చున్ను, మున్ను తాతయ్యకి పొలంలో సాయం చేస్తున్నారు. {cam=e/w}
+h: జాగ్రత్తగా తవ్వండి రా! ఈ మట్టి మనకి అన్నం పెడుతుంది. {cam=m:h}
+m: అన్నా! ఇక్కడ ఏదో గట్టిగా తగిలింది! {cam=m:m | m pose lookdown ; m emo shock ; fx bang m}
+c: లాగు లాగు! గట్టిగా లాగు! {cam=w look=pot | c pose pull ; m pose pull ; pot show ; pot to .15,-.35,.3 @.3 ~1.2 ; fx smoke .15,.2,.5 @.9}
+c: అబ్బో! ఎంత పెద్ద కుండో చూడు! {cam=w look=pot | pot to .15,0,.3 @0 ~.4 ; fx smoke .15,.2,.5 ; c pose cheer @.4 ; m pose cheer @.6 ; c emo laugh @.4 ; m emo laugh @.6}
+# hut
+at a 1.45 .1 <f ; m -.6 .1 >f ; c -1.5 -.1 >f
+pr pot pot .35,0,.15 s=1.5 ; g1 mango 0,.9,.25 on=m ; g2 mango .3,.5,.35 hide
+a: ఇది చాలా పాత కుండ రా! శుభ్రంగా కడిగి పెట్టాను. {cam=m:a}
+m: నా మామిడి పండు ఇందులో దాచుకుంటా! {cam=w hold=1.1 look=pot | m pose hold ; g1 to .35,.8,.15 @1.5 ~.5 ^.4 ; g1 hide @2.05 ; pot glow 1 @2 ; fx burst .35,1.0,.4 @2.4 ; g1 at .15,.85,.4 @2.45 ; g2 show @2.45 ; g1 to .02,1.25,.4 @2.45 ~.45 ; g2 to .68,1.25,.4 @2.45 ~.45}
+m: అన్నా! ఒక్క పండు వేశాను, రెండు వచ్చాయి! {s cam=p:pot,2/c:m | m pose shock ; m emo shock ; c pose shock ; c emo shock ; a emo shock}
+c: అయితే ఇది మాయా కుండ! ఏది వేస్తే అది రెట్టింపు! {cam=c:c | c emo laugh ; c pose cheer ; m pose cheer @.6 ; m emo laugh @.6}
+c: నా చెప్పులు వేస్తా! నా పుస్తకం వేస్తా! నా హోంవర్క్ మాత్రం వెయ్యను! {cam=m:c/t:m,c | c pose point ; m pose laugh @60% ; m emo laugh @60%}
+a: మాయ దొరికితే దాచుకోకూడదు రా. అందరితో పంచుకోవాలి! {cam=m:a/w | a emo happy ; c pose idle ; m pose idle ; m emo happy ; c emo happy}
+# village
+at p 1.35 .1 <f cry sad ; m -.35 .1 >f ; c -1.25 -.1 >f ; k 2.3 -.2 <f idle sad
+pr pot pot .5,0,.3 s=1.5 ; r1 roti 1.2,1,.1 on=p s=1.2 hide ; r2 roti .5,.9,.55 s=1.2 hide
+p: బాబూ, నా దగ్గర ఒక్క రొట్టే ఉంది. ఇంట్లో నలుగురం ఆకలితో ఉన్నాం. {cam=m:p/c:p | p pose give @.5 ; r1 show @.5 ; p cry 1}
+c: ఇందులో వెయ్యండి తాతా, చూడండి! {cam=t:m,p hold=.8 look=pot | r1 to .5,.75,.3 @.7 ~.5 ^.35 ; r1 hide @1.25 ; pot glow 1 @1.2 ; fx burst .5,1.1,.5 @1.7 ; r1 at .3,.95,.5 @1.75 ; r2 show @1.75 ; r1 to .2,1.25,.5 @1.75 ~.4 ; r2 to .85,1.25,.5 @1.75 ~.4 ; p cry 0 @1.7 ; p emo shock @1.75 ; p pose shock @1.75}
+p: నా కడుపు నిండింది! మీరు చల్లగా ఉండాలి! {cam=c:p | p emo happy ; p pose pray ; r1 hide ; r2 hide}
+n: బట్టలు, బియ్యం, పుస్తకాలు! ఊరంతా సంతోషమే సంతోషం! {cam=w/v | c pose dance ; m pose dance ; k pose cheer ; k emo laugh ; p pose cheer ; fx hearts p ; fx petals}
+n: కానీ ఒకడు మాత్రం, చెట్టు చాటు నుంచి చూస్తున్నాడు. పిసినారి పుల్లయ్య! {cam=W | c pose idle ; m pose idle ; p pose idle ; k pose idle ; fx shake .5 @70%}
+# village tod=evening mood=sneak
+at v -.4 .2 >f think sly
+v: ఆహా! ఆ కుండ నాదైతే, నా ఇల్లంతా బంగారమే! {s cam=m:v/c:v | v emo laugh @70%}
+# village tod=night mood=sneak
+at v -3.2 .3 >
+pr pot pot .6,0,.4 s=1.5
+n: ఆ రాత్రి పిసినారి పుల్లయ్య, కుండని దొంగిలించాడు! {s cam=W/w hold=.6 | v emo sly ; v walk .1,.35 @.1 ~2.2 ; v pose carry @2.4 ; pot on v:front @2.5 ; v run 3.6,.3 @2.9 ~1.5}
+# hut tod=insidenight mood=magic
+at v -1.05 .2 >f hold sly
+pr pot bigpot .55,0,.1 s=.72 big=1.3 ; g coin 0,1,.2 on=v s=1.3 ; gg coins 1.75,0,.45 s=.1 hide ; g3 coins -2.1,0,.2 s=.1 hide
+v: ఒక్క నాణెం వేస్తా! ఒకటి రెండు, రెండు నాలుగు! {s cam=m:v/w hold=.5 | g to .55,1.2,.1 @.7 ~.5 ^.4 ; g hide @1.2 ; pot glow 1 @1.1 ; fx coins .55,1.1,.2 @1.6 ~3.2 ; gg show @1.9 ; gg size 1.25 @1.9 ~1.6 ; g3 show @2.4 ; g3 size 1.1 @2.4 ~1.4 ; v pose cheer @1.7 ; v emo laugh @1.7}
+v: ఇంకా కావాలి! ఇంకా! ఇంకా! {cam=c:v | v pose angry ; v emo sly}
+n: ఆశ ఎక్కువై, కుండలోకి తల పెట్టి మరీ చూశాడు. {cam=w | v walk -.1,.15 ~.8 ; v pose lookdown @.9 ; v emo shock @1.4}
+v: అయ్యో! అయ్యో! పడిపోయా! {s cam=w hold=1 | v pose fall ; v emo shock ; v at -.1,.15,f ; v fly .55,1.35,.1 ~.55 ; v size .35 @.5 ~.5 ; v hide @1 ; pot shake 1 @.8 ~1.2 ; fx smoke .55,1.2,.3 @1.5 ; fx flash @1.5 ; fx shake 1 @1.5 ; v size 1 @1.5 ~0 ; v pose shock @1.5 ; v at -.75,.35,>f @1.55 ; v2 at 1.85,.35,<f @1.55 ; v2 pose shock @1.5 ; v2 emo shock @1.5}
+v: ఒరేయ్! ఎవర్రా నువ్వు? {s cam=t:v,v2 | v at -.75,.35,>f ; v2 at 1.85,.35,<f ; v pose point ; v emo angry ; fx ask v2 @.3}
+v2: నువ్వెవరు? నేనే అసలు పుల్లయ్యని! {s cam=c:v2 | v2 pose angry ; v2 emo angry}
+v: ఆ బంగారం నాది! ఆ ఇల్లు నాది! ఆ మీసం కూడా నాదే! {cam=c:v/t:v,v2 | v pose angry ; v2 pose akimbo}
+n: ఇద్దరూ కొట్టుకుంటూ, మళ్ళీ కుండలో పడ్డారు! ఇప్పుడు నలుగురు! {s cam=t:v,v2/w hold=1.1 | v pose pull ; v2 pose pull ; v fly .45,1.35,.1 @1.3 ~.5 ; v2 fly .7,1.35,.1 @1.3 ~.5 ; v hide @1.85 ; v2 hide @1.85 ; pot shake 1 @1.8 ~.9 ; fx smoke .55,1.2,.3 @2.6 ; fx flash @2.6 ; fx shake 1 @2.6 ; v at -1.9,.3,>f @2.65 ; v2 at -.75,.5,>f @2.65 ; v3 at 1.65,.5,<f @2.65 ; v4 at 2.75,.3,<f @2.65 ; v3 emo shock @2.6 ; v4 emo angry @2.6 ; v pose angry @2.7 ; v2 pose shock @2.7 ; v3 pose shock @2.7 ; v4 pose angry @2.7}
+# village
+at v -2.6 -.2 >f angry angry ; v2 -1.65 .2 <f angry angry ; v3 1.65 .2 >f angry angry ; v4 2.6 -.2 <f angry angry ; m .5 .75 f idle neutral ; c -.5 .75 f laugh laugh
+pr pot pot 0,0,-.1 s=1.5 big=.9
+n: తెల్లారేసరికి ఊరంతా పుల్లయ్యలే! ఈ ఇల్లు నాది అంటే నాది అని ఒకటే గొడవ! {cam=W/w}
+v3: నా భార్య కూడా నన్ను గుర్తుపట్టడం లేదు! అయ్యో దేవుడా! {cam=m:v3 | v3 pose cry ; v3 emo sad ; v3 cry 1}
+m: అన్నా! కుండని తిరగేస్తే, మాయ కూడా తిరగబడుతుందేమో! {cam=c:m/t:c,m | m pose think ; m pose up @60% ; m emo happy @60% ; c pose idle ; c emo shock}
+n: కుండని తలకిందులు చేయగానే, నలుగురు మళ్ళీ ఒక్కడయ్యారు! {s cam=w hold=.8 | v3 pose idle ; v3 cry 0 ; pot rz 3.14 @.2 ~.6 ; pot to 0,1.0,-.1 @.2 ~.6 ; pot glow 1 @.8 ; fx swirl 0,1.1,.1 @.9 ; v2 slide -1.4,.2 @1.4 ~.6 ; v slide -1.4,.2 @1.4 ~.6 ; v3 slide -1.4,.2 @1.4 ~.8 ; v4 slide -1.4,.2 @1.4 ~.8 ; v2 hide @2.1 ; v3 hide @2.2 ; v4 hide @2.2 ; fx burst -1.4,1.1,.3 @2.1 ; v pose scared @2.2 ; v emo scared @2.2 ; m pose cheer @2.3 ; c pose cheer @2.3 ; c emo laugh @2.3 ; m emo laugh @2.3}
+v: బుద్ధి వచ్చింది బాబూ! ఇంకెప్పుడూ అత్యాశ పడను! {cam=m:v/t:v,c | v emo sad ; v pose pray ; v cry 1 ; c pose idle ; m pose idle ; c emo happy ; m emo happy}
+c: మాయ కుండలో కాదు, మంచి మనసులో ఉంటుంది మామా! {cam=m:c | v cry 0 ; v emo happy}
+m: మరి మీరైతే, ఈ కుండలో ఏం వేస్తారు? {cam=t:c,m | m face f ; m pose point ; c face f ; c pose wave @.5}
+end {cam=w | c pose cheer ; m pose cheer ; v emo happy ; fx petals}

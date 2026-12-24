@@ -1,16 +1,19 @@
 """Story -> timeline + sound. python build.py <slug> <long|short> writes work/<slug>/<mode>.json and .wav
 Stories live in stories/*.py (dict S). Voices: voice/<slug>/<line id>.ogg. Without a voice file the length is estimated (draft)."""
-import importlib.util, json, math, subprocess, sys
+import hashlib, json, math, subprocess, sys
 from pathlib import Path
 import numpy as np
+import dsl
 H = Path(__file__).resolve().parent; FPS, SR = 24, 48000
 
-def load(slug):
-    f = next((H / 'stories').glob(f'*{slug}.py')); sp = importlib.util.spec_from_file_location('s', f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m.S
+def load(slug): return dsl.parse(next((H / 'stories').glob(f'*_{slug}.txt')))
 def lines(S):
     for i, sh in enumerate(S['shots']):
         for j, l in enumerate(sh['L']): yield f'{i:02d}{j:02d}', i, j, sh, l
 _v = {}
+def kind(S, l):
+    o = l[2] if len(l) > 2 else {}; return o.get('voice') or S.get('voices', {}).get(l[0]) or ('n' if l[0] == 'n' else S['cast'][l[0]])
+def vkey(S, l): o = l[2] if len(l) > 2 else {}; return hashlib.md5((kind(S, l) + '|' + o.get('say', l[1])).encode()).hexdigest()[:10]
 def voice(slug, lid):
     if (slug, lid) in _v: return _v[slug, lid]
     f = H / 'voice' / slug / f'{lid}.ogg'; a = None
@@ -22,7 +25,7 @@ SPEED = {'walk': 1.15, 'run': 2.7}; DUR = {'to': .9, 'size': .7, 'glow': .5, 'ju
 FX = {'sparkle': 2.2, 'burst': 1.1, 'smoke': 1.3, 'coins': 2.2, 'mangoes': 2.2, 'hearts': 2.4, 'notes': 3, 'zzz': 3, 'bang': 1.1, 'ask': 1.3, 'flash': .5, 'shake': .7, 'rain': 6, 'petals': 5, 'leaves': 4, 'snow': 8, 'rainmud': 4, 'rainmango': 4, 'raincoins': 4, 'swirl': 2.4}
 
 def timeline(slug, mode):
-    S = load(slug); pick = set(S['short']) if mode == 'short' else None; t = 0.0; shots, beats, voices, marks, n, draft = [], [], [], [], 0, 0; prev = None
+    S = load(slug); pick = {k for k, i, j, sh, l in lines(S) if len(l) > 2 and l[2].get('s')} if mode == 'short' else None; t = 0.0; shots, beats, voices, marks, n, draft = [], [], [], [], 0, 0; prev = None
     for i, sh in enumerate(S['shots']):
         L = [(f'{i:02d}{j:02d}', l) for j, l in enumerate(sh['L'])]
         if pick is not None and not any(k in pick for k, _ in L): continue
@@ -36,7 +39,7 @@ def timeline(slug, mode):
                 elif who == 'end': d = o.get('dur', 3.4); t0 = t; t1 = t + d; env = None; marks.append(('end', t0))
                 elif not te: d = o.get('dur', 1.2); t0 = t; t1 = t + d; env = None
                 else:
-                    a = voice(slug, k); t0 = t + o.get('gap', .2)
+                    a = voice(slug, vkey(S, l)); t0 = t + o.get('gap', .2)
                     if a is None: d = .5 + len(te) * .068; env = [round(abs(math.sin(q * .9)) * .8, 2) for q in range(int(d * FPS))]; draft += 1
                     else: d = len(a) / SR; env = envelope(a); voices.append((t0, a))
                     t1 = t0 + d
