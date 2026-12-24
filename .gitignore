@@ -2,3 +2,7 @@ parts*/
 *.mp4
 mix.wav
 stills/
+films3d/work/
+films3d/dist/
+films3d/__pycache__/
+films3d/preview/

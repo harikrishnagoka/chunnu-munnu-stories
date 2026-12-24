@@ -1,0 +1,1 @@
+{"name":"chunnu3d","private":true,"scripts":{"build":"esbuild main.js --bundle --minify --outfile=bundle.js"},"dependencies":{"three":"^0.180.0","esbuild":"^0.28.2"}}

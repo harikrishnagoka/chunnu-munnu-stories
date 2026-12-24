@@ -1,0 +1,79 @@
+name: render3d
+on:
+  workflow_dispatch:
+    inputs:
+      job: {description: "stills | thumb | full", default: "stills", required: true}
+      slugs: {description: "Stories, space separated", required: true}
+      modes: {description: "long short", default: "long short"}
+      parts: {description: "Slices per film", default: "6"}
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {items: "${{ steps.p.outputs.items }}", parts: "${{ steps.p.outputs.parts }}"}
+    steps:
+      - id: p
+        env: {S: "${{ inputs.slugs }}", M: "${{ inputs.modes }}", N: "${{ inputs.parts }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os
+          n = int(os.environ['N']); it = [dict(slug=s, mode=m) for s in os.environ['S'].split() for m in os.environ['M'].split()]
+          print('items=' + json.dumps(it)); print('parts=' + json.dumps([dict(i, k=k) for i in it for k in range(n if i['mode'] == 'long' else max(1, n // 2))]))
+          P
+  look:
+    if: inputs.job != 'full'
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {i: "${{ fromJSON(needs.plan.outputs.items) }}"}
+    defaults: {run: {working-directory: films3d}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null); pip install -q numpy pillow playwright
+      - if: inputs.job == 'stills'
+        run: python build.py ${{ matrix.i.slug }} ${{ matrix.i.mode }} && python render.py stills ${{ matrix.i.slug }} ${{ matrix.i.mode }} && python sheet.py ${{ matrix.i.slug }} ${{ matrix.i.mode }}
+      - if: matrix.i.mode == 'long'
+        run: python render.py thumb ${{ matrix.i.slug }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "look-${{ matrix.i.slug }}-${{ matrix.i.mode }}", path: "films3d/dist/*", compression-level: 0, retention-days: 5}
+  part:
+    if: inputs.job == 'full'
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {i: "${{ fromJSON(needs.plan.outputs.parts) }}"}
+    defaults: {run: {working-directory: films3d}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null); pip install -q numpy pillow playwright
+      - run: |
+          N=${{ inputs.parts }}; [ "${{ matrix.i.mode }}" = short ] && N=$(( N/2 > 0 ? N/2 : 1 ))
+          python build.py ${{ matrix.i.slug }} ${{ matrix.i.mode }}
+          python render.py part ${{ matrix.i.slug }} ${{ matrix.i.mode }} ${{ matrix.i.k }} $N
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.i.slug }}-${{ matrix.i.mode }}-${{ matrix.i.k }}", path: "films3d/work/${{ matrix.i.slug }}/*.mp4", compression-level: 0, retention-days: 3}
+  join:
+    if: inputs.job == 'full'
+    needs: [plan, part]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {i: "${{ fromJSON(needs.plan.outputs.items) }}"}
+    defaults: {run: {working-directory: films3d}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null); pip install -q numpy pillow playwright
+      - run: python build.py ${{ matrix.i.slug }} ${{ matrix.i.mode }}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-${{ matrix.i.slug }}-${{ matrix.i.mode }}-*", merge-multiple: true, path: "films3d/work/${{ matrix.i.slug }}"}
+      - run: |
+          N=${{ inputs.parts }}; [ "${{ matrix.i.mode }}" = short ] && N=$(( N/2 > 0 ? N/2 : 1 ))
+          python render.py join ${{ matrix.i.slug }} ${{ matrix.i.mode }} $N
+          ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames:format=duration,size -of compact dist/*.mp4
+          [ "${{ matrix.i.mode }}" = long ] && python render.py thumb ${{ matrix.i.slug }} || true
+      - uses: actions/upload-artifact@v4
+        with: {name: "film-${{ matrix.i.slug }}-${{ matrix.i.mode }}", path: "films3d/dist/*", compression-level: 0, retention-days: 7}
