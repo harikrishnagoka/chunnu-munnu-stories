@@ -22,7 +22,9 @@ def check(f, mode):
     if (mode == 'short' or 'small' in f.name) and size > 9.95e6: bad.append('over 10 MB')
     if mode == 'short' and dur > 175: bad.append('too long for a Short')
     return f"{f.name:22} {v['codec_name']} {dur:6.1f}s {size/1e6:5.1f}MB {I[-1] if I else '?'} LUFS peak {pk[-1] if pk else '?'}  {'PROBLEM ' + '; '.join(bad) if bad else 'ok'}"
-def ear(mode): r = run(sys.executable, str(build.H / 'earcheck.py'), slug, mode, str(D / f'{slug}-{mode}.mp4')); return (r.stdout + r.stderr[-300:]).strip()
+def ear(mode):
+    if not (D / f"{slug}-{mode}.mp4").exists(): return ""
+    r = run(sys.executable, str(build.H / "earcheck.py"), slug, mode, str(D / f"{slug}-{mode}.mp4")); return (r.stdout + r.stderr[-300:]).strip()
 with ThreadPoolExecutor(4) as ex:
     J = [ex.submit(check, D / f'{slug}-long.mp4', 'long'), ex.submit(check, D / f'{slug}-small.mp4', 'long'), ex.submit(check, D / f'{slug}-short.mp4', 'short'), ex.submit(ear, 'long'), ex.submit(ear, 'short')]
     for j in J: print(j.result())
