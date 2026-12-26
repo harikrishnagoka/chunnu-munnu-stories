@@ -7,3 +7,7 @@ films3d/dist/
 films3d/__pycache__/
 films3d/preview/
 films3d/final/
+toon2d/work/
+toon2d/dist/
+toon2d/look/
+__pycache__/

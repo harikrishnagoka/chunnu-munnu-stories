@@ -1,0 +1,36 @@
+name: toon2d
+on:
+  workflow_dispatch:
+    inputs:
+      slug: {description: "Story", default: "kites", required: true}
+permissions: {contents: read, actions: read}
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [{m: long, k: 0, n: 12}, {m: long, k: 1, n: 12}, {m: long, k: 2, n: 12}, {m: long, k: 3, n: 12}, {m: long, k: 4, n: 12}, {m: long, k: 5, n: 12}, {m: long, k: 6, n: 12}, {m: long, k: 7, n: 12}, {m: long, k: 8, n: 12}, {m: long, k: 9, n: 12}, {m: long, k: 10, n: 12}, {m: long, k: 11, n: 12}, {m: short, k: 0, n: 3}, {m: short, k: 1, n: 3}, {m: short, k: 2, n: 3}]
+    defaults: {run: {working-directory: toon2d}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy pillow playwright && python -m playwright install --with-deps chromium > /dev/null
+      - run: python build.py time ${{ inputs.slug }} && python render.py part ${{ inputs.slug }} ${{ matrix.i.m }} ${{ matrix.i.k }} ${{ matrix.i.n }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.i.m }}-${{ matrix.i.k }}", path: "toon2d/work/${{ inputs.slug }}/*.mp4", compression-level: 0, retention-days: 3}
+  join:
+    needs: part
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {i: [{m: long, n: 12}, {m: short, n: 3}]}
+    defaults: {run: {working-directory: toon2d}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy pillow playwright && python -m playwright install --with-deps chromium > /dev/null
+      - run: python build.py build ${{ inputs.slug }} ${{ matrix.i.m }}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-${{ matrix.i.m }}-*", merge-multiple: true, path: "toon2d/work/${{ inputs.slug }}"}
+      - run: python render.py join ${{ inputs.slug }} ${{ matrix.i.m }} ${{ matrix.i.n }} && python render.py thumb ${{ inputs.slug }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "film-${{ matrix.i.m }}", path: "toon2d/dist/*", compression-level: 0, retention-days: 14}
