@@ -61,7 +61,7 @@ scenes:[
  B('bulle','పదా? అయితే నువ్వే గెలిచావు బాబూ!',{cam:'c:bulle',p:{bulle:{emo:'sly',a:'NAM/NAM'},chunnu:{hop:0,a:'HIP/HIP',emo:'proud'}}}),
  B('chunnu','చూశావా మున్నూ? భయపడి పారిపోయాడు!',{cam:'m:chunnu,munnu',o:{rival:['1 + 7',1]},p:{chunnu:{emo:'laugh',a:'HIP/PTR'},bulle:{hide:1},munnu:{emo:'worry',a:'D/D',sweat:1}},sfx:[['shutter',0]]})]},
 {set:'inside',mood:'sneak',base:{bulle:{x:960,y:1040,s:1.25,emo:'laugh',a:'BELLY/BELLY'}},L:[
- B('n','భయపడలేదు. నవ్వు ఆపుకోలేక లోపలికి వెళ్ళాడు!',{cam:[960,600,1.15],cut:[[.55,'c:bulle']],p:{bulle:{hop:1.6,shake:.5,tear:1}},sfx:[['haha',.35]]})]},
+ B('n','భయపడలేదు. నవ్వు ఆపుకోలేక లోపలికి వెళ్ళాడు!',{cam:[960,540,1.0],cut:[[.55,'c:bulle']],p:{bulle:{hop:1.6,shake:.5,tear:1}},sfx:[['haha',.35]]})]},
 {set:'board',mood:'sad',base:{},L:[
  B('munnu','తొమ్మిది మంది వచ్చారు. తొంభై తొమ్మిది గాలిపటాలు పోయాయి.',{cam:'w',bg:t=>board([[.3,960,340,'9 మంది × 11 గాలిపటాలు',118],[2,960,640,'= 99 గాలిపటాలు',160,'#ff9d8a']],t),mid:t=>t>2?[0,1,2,3,4,5].map(i=>kite(330+i*250,840-((t-2)*150+i*30)%260,.6,KC[i%5],'#fff',i*12-30)).join(''):'',sfx:[['chalk',.1],['wah',.7]]})]},
 {set:'street',mood:'sad',o:{board:OFFER,rival:['1 + 7',1],one:1},base:{...KIDS,chunnu:{x:470,y:1015,s:1.36,emo:'worry'},munnu:{x:830,y:1020,s:1.36,fl:-1,emo:'sad'}},L:[
@@ -133,9 +133,9 @@ scenes:[
  B('thatha','ఆవిడెవరనుకున్నావు? నలభై ఏళ్ళు వరుసగా ఈ ఊరి గాలిపటాల ఛాంపియన్!',{cam:'c:thatha',cut:[[.45,'TROPHY']],duel:2,p:{thatha:{hide:0,emo:'proud',a:'D/PT'},ammamma:{emo:'proud',a:'HIP/HIP'},bulle:{x:1330}},sfx:[['fanfare',.45]],hold:.3})]},
 {set:'home',mood:'day',base:{ammamma:{x:960,y:975,s:1.14,emo:'happy',a:'D/PT'},chunnu:{x:560,y:990,s:1.3},munnu:{x:1350,y:990,s:1.3,fl:-1},chitti:{x:1660,y:995,s:1.36,fl:-1},bosu:{x:220,y:995,s:1.22}},L:[
  B('ammamma','మూడు మాటలు గుర్తుపెట్టుకోండి. ఒకటి, ఆఫర్ పెట్టే ముందు లెక్క వెయ్యాలి.',{cam:'m:chunnu,ammamma,munnu',cut:[[.4,'c:ammamma']],top:t=>num3(1,t-2.3,1500,300)}),
- B('chunnu','రెండు, ఇచ్చిన మాట తప్పకూడదు.',{cam:'c:chunnu',p:{chunnu:{emo:'happy',a:'CHEST/PT'},ammamma:{a:'D/D'}}}),
+ B('chunnu','రెండు, ఇచ్చిన మాట తప్పకూడదు.',{cam:'m:chunnu,ammamma',p:{chunnu:{emo:'happy',a:'CHEST/PT'},ammamma:{a:'D/D'}}}),
  B('munnu','మూడు, సమస్యని సరిగ్గా చూస్తే, అందులోనే దారి కనిపిస్తుంది!',{cam:'c:munnu',cut:[[.6,'m:chunnu,ammamma,munnu']],p:{munnu:{emo:'happy',a:'D/U'}}}),
- B('chitti','మరి మీరైతే ఏ కొట్టు పెడతారు? ఇంట్లో వాళ్ళకి చెప్పండి!',{cam:'c:chitti',p:{chitti:{emo:'happy',a:'D/PT',look:[0,0]}}}),
+ B('chitti','మరి మీరైతే ఏ కొట్టు పెడతారు? ఇంట్లో వాళ్ళకి చెప్పండి!',{cam:[1520,655,2.4],p:{chitti:{emo:'happy',a:'D/PT',look:[0,0]}}}),
  B('chunnu','కొత్త ఐడియా! ఒక దారం కొంటే పది దారాలు...',{cam:[720,480,1.3],p:{chunnu:{emo:'laugh',a:'U/U'}},mid:t=>bulb(560,260,back(t/.3)),sfx:[['ding',0]]}),
  B('munnu+chitti+bosu+ammamma','వద్దు వద్దు వద్దు!',{cam:'w',p:{chunnu:{hop:0,emo:'shock',a:'HEAD/HEAD',sweat:1},munnu:{x:1060,mv:.5,emo:'shock',a:'U/U'},chitti:{x:1330,mv:.5,emo:'shock',a:'U/U'},bosu:{x:300,mv:.4,emo:'shock',a:'U/U'},ammamma:{x:830,mv:.5,emo:'shock',a:'U/U'}},hold:.8,sfx:[['crash',.1]]})]},
 {set:'burst',mood:'happy',base:{chunnu:{x:400,y:1080,s:1.3,a:'D/U',emo:'laugh',hop:.7},munnu:{x:1520,y:1080,s:1.4,a:'U/D',emo:'laugh',hop:.7}},L:[

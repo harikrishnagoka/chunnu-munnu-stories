@@ -68,7 +68,7 @@ function cam(s,P0,b){const v=V(),W=v?1080:1920,Hh=v?1920:1080;let x=960,y=540,z=
  const ids=typeof s==='string'&&s.includes(':')?s.slice(2).split(',').filter(i=>P0[i]):[];
  if(Array.isArray(s))[x,y,z]=s;
  else if(s[0]==='c'){const q=P0[ids[0]],k=q.s*CAST[ids[0]].H,hd=isKid(ids[0])?-290:-400;x=q.x;y=q.y+hd*k+(v?70:18)*k;z=(v?2.3:2.3)/k;close=1}
- else if(s[0]==='m'){const xs=ids.map(i=>P0[i].x),a=Math.min(...xs),e=Math.max(...xs),tall=Math.max(...ids.map(i=>P0[i].s*CAST[i].H*(isKid(i)?450:560)));x=(a+e)/2;z=Math.min(v?1.35:1.5,W/(e-a+(v?420:560)));const base=Math.max(...ids.map(i=>P0[i].y));y=base-tall*.52;if(!v)z=Math.min(z,1000/(tall+90))}
+ else if(s[0]==='m'){const xs=ids.map(i=>P0[i].x),a=Math.min(...xs),e=Math.max(...xs),tall=Math.max(...ids.map(i=>P0[i].s*CAST[i].H*(isKid(i)?450:560)));x=(a+e)/2;z=Math.min(v?1.35:1.5,W/(e-a+(v?420:560)));const base=Math.max(...ids.map(i=>P0[i].y));y=base-tall*.52;if(!v){z=Math.min(z,1000/(tall+130));y-=14}}
  if(v&&(s==='w'||Array.isArray(s))){z=1080/1920*1.0;if(Array.isArray(s)){z=Math.max(.8,s[2]*.72)}else y=540}
  const hw=W/2/z,hh=Hh/2/z;if(hw<960)x=Math.max(hw,Math.min(1920-hw,x));else x=960;if(!v)y=Math.max(hh-20,Math.min(1080-hh+30,y));return [x,y,z,close]}
 function draw(t){uid=0;const s=SC.find(q=>q.bs.length&&t<q.bs[q.bs.length-1].b1)||SC.filter(q=>q.bs.length).pop();let b=s.bs.find(q=>t<q.b1)||s.bs[s.bs.length-1];const L=b.L,lt=Math.max(0,t-b.t0),fr=(t-b.t0)/(b.t1-b.t0),d=b.t1-b.t0;
