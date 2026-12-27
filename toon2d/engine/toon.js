@@ -66,7 +66,7 @@ function head(c,p){
   else{const r=er*Math.max(1,op);s+=C(x,ey,r,'#fff',6);s+=C(x+lk[0]*18-q*5,ey+lk[1]*18,13.5*pu,'#150c0a',0)+C(x+lk[0]*18-q*5+4,ey+lk[1]*18-5,4*pu,'#fff',0);
    if(op<.95){const cut=ey-r+2*r*(1-op)*.92;s+=`<clipPath id="k${p.id}${q}"><rect x="${x-60}" y="${ey-70}" width="120" height="${cut-ey+70}"/></clipPath><g clip-path="url(#k${p.id}${q})">${C(x,ey,r,c.dark,6)}</g>`+P(`M${n(x-Math.sqrt(Math.max(0,r*r-(cut-ey)**2)))} ${n(cut)} H${n(x+Math.sqrt(Math.max(0,r*r-(cut-ey)**2)))}`,'none',7)}
   }
-  const by=ey-56+bh;s+=`<g transform="translate(${x} ${by}) rotate(${-q*ba})">${P('M-29 4 Q0 -14 29 4','none',c.kind==='kid'||c.kind==='man'?13:9,c.style==='bun'||c.style==='turban'?'#8f8a83':O)}</g>`;
+  const by=ey-56+bh;s+=`<g transform="translate(${x} ${by}) rotate(${-q*ba})">${P('M-29 4 Q0 -14 29 4','none',c.kind==='kid'||c.kind==='man'?13:9,c.brow||(c.style==='bun'||c.style==='turban'?'#8f8a83':O))}</g>`;
  });
  if(c.glasses)s+=[-1,1].map(q=>C(q*ex,ey,49,'none',7,'#c8871c')).join('')+P(`M-94 ${ey} L-112 0 M94 ${ey} L112 0`,'none',6,'#c8871c');
  s+=P('M-13 40 Q-18 58 2 58 Q20 58 14 40','#0000',6)+P('M-10 46 Q0 60 12 46',c.dark,0);
@@ -108,7 +108,7 @@ function person(id,p={}){
   s+=foot(-40,0)+foot(34,0);
   body=P(`M-88 -140 L88 -140 L92 -22 Q0 -4 -92 -22Z`,c.leg)+P('M-10 -120 Q14 -70 6 -20 M40 -120 Q50 -70 46 -22','none',4,c.legd)+P('M-91 -40 Q0 -22 91 -40','none',9,'#c23a2b')
    +P(`M-74 ${HB+8} Q0 ${HB-12} 74 ${HB+8} Q130 -190 100 -128 Q0 -96 -100 -128 Q-130 -190 -74 ${HB+8}Z`,c.top)+P(`M74 ${HB+8} Q130 -190 100 -128 Q60 -114 40 -112 Q84 -190 74 ${HB+8}Z`,c.topd,0)+P(`M0 ${HB+4} V-112`,'none',5)+[0,1,2].map(i=>C(12,HB+50+i*44,5,'#ffd23c',3)).join('')
-   +P(`M-58 ${HB} Q-90 -220 -72 -150 L-40 -156 Q-52 -230 -26 ${HB-2}Z`,'#e4342b',5);
+   +P(`M-58 ${HB} Q-90 -220 -72 -150 L-40 -156 Q-52 -230 -26 ${HB-2}Z`,c.towel||'#e4342b',5);
  }
  const arm=(q,h,e,hk,ha)=>{const a=[q*sh,sy],b=h,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,el=[(a[0]+b[0])/2-q*dy/L*(e??40)*-1,(a[1]+b[1])/2+Math.abs(dx/L)*(e??40)*.9+10];const m1=mix(a,el,.55),q1=mix(mix(a,el,.42),mix(el,b,.42),.42);return limb([a,el,b],22,c.skin)+limb([a,mix(a,el,.42),q1],34,c.top)+hand(b[0],b[1],c,hk,ha||0)};
  const back=p.backArm;let la=arm(-1,p.l,p.le,p.lh,p.la),ra=arm(1,p.r,p.re,p.rh,p.ra);

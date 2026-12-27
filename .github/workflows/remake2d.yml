@@ -1,0 +1,39 @@
+name: remake2d
+on:
+  workflow_dispatch:
+    inputs:
+      slugs: {description: "JSON list of stories", default: '["kunda"]', required: true}
+permissions: {contents: read, actions: read}
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJSON(inputs.slugs) }}
+        i: [{m: long, k: 0, n: 3}, {m: long, k: 1, n: 3}, {m: long, k: 2, n: 3}, {m: short, k: 0, n: 2}, {m: short, k: 1, n: 2}]
+    defaults: {run: {working-directory: toon2d}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy pillow playwright && python -m playwright install --with-deps chromium > /dev/null
+      - run: python remake.py time ${{ matrix.slug }} && python remake.py part ${{ matrix.slug }} ${{ matrix.i.m }} ${{ matrix.i.k }} ${{ matrix.i.n }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.slug }}-${{ matrix.i.m }}-${{ matrix.i.k }}", path: "toon2d/work/r_${{ matrix.slug }}/*.mp4", compression-level: 0, retention-days: 2}
+  join:
+    needs: part
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {slug: "${{ fromJSON(inputs.slugs) }}"}
+    defaults: {run: {working-directory: toon2d}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy pillow playwright && python -m playwright install --with-deps chromium > /dev/null
+      - run: python remake.py sound ${{ matrix.slug }}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-${{ matrix.slug }}-*", merge-multiple: true, path: "toon2d/work/r_${{ matrix.slug }}"}
+      - run: python remake.py join ${{ matrix.slug }} long 3 && python remake.py join ${{ matrix.slug }} short 2 && python remake.py thumb ${{ matrix.slug }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "film-${{ matrix.slug }}", path: "toon2d/dist/*", compression-level: 0, retention-days: 30}
