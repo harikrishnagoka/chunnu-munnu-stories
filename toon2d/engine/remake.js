@@ -13,7 +13,7 @@ function ec(sh,id,t){const key=id+'@'+t.toFixed(4);if(memo.has(key))return memo.
   else if(v==='pose'){s.prev=s.pose;s.pose=g;s.pt=t0}else if(v==='emo')s.emo=g;else if(v==='face')s.face=g;else if(v==='cry')s.cry=g;else if(v==='size')s.scale=mx(s.scale,g,ease(k));else if(v==='freeze')s.freeze=g?t0:null;else if(v==='spin')s.spin=k<1?k*(g||1):0;else if(v==='shut')s.shut=g;else if(v==='roll')s.roll=mx(s.roll,g,ease(k));
   else if(v==='jump'){if(k<1)s.y+=Math.sin(k*Math.PI)*(g||.4)}else if(v==='y')s.y=mx(s.y,g,ease(k))}
  let f=FX2[s.face];if(!f&&s.face!=null){const o=typeof s.face==='number'?null:s.face in sh.at||evs(sh,s.face).length&&!(s.face in sh.props)?ec(sh,s.face,t):s.face in sh.props?(p=>p&&{x:p.p[0]})(ep(sh,s.face,t)):null;f=typeof s.face==='number'?[Math.sin(s.face)>.1?1:Math.sin(s.face)<-.1?-1:0,.35]:o?[o.x>=s.x?1:-1,.5]:[0,0]}
- s.fl=f[0]<0?-1:1;s.lk=f[1];memo.set(key,s);return s}
+ s.fl=f[0]<0?-1:1;s.lk=f[1];if(s.y<-1.5)s.vis=false;memo.set(key,s);return s}
 const cs2=(sh,id,s)=>{const k=ST.cast[id]||id,ty=CRIT(k);return {k,ty,sc:(ty==='person'?(isKid(k)?.95*CAST[k].H*1.04:CAST[k].H*.98):ty==='beast'?.98:.92)*s.scale*ZS(s.z)}};
 function handAt(sh,id,t,s,w){const {k,ty,sc}=cs2(sh,id,s),kid=ty==='person'&&isKid(k),x=SX(s.x),y=SY(s.y,s.z);if(ty!=='person'){const H=HT(k)*(ty==='beast'?.98:.92);return w==='head'?[x,y-H*sc]:w==='back'?[x,y-H*.6*sc]:[x+s.fl*90*sc,y-H*.45*sc]}
  if(w==='head')return[x,y-(kid?475:565)*sc];if(w==='feet')return[x,y+6];if(w==='back')return[x-s.fl*80*sc,y-(kid?130:230)*sc];if(w==='side')return[x+s.fl*90*sc,y-60*sc];if(w==='front')return[x+s.fl*(kid?70:110)*sc,y-(kid?96:150)*sc];
